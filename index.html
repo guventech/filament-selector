@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Choose the right 3D printing filament — PLA, PETG, TPU, ASA, ABS, nylon or PC — based on heat, sunlight, flexibility, your printer and your priorities. With print settings and a side-by-side comparison." />
+<meta name="description" content="Choose the right 3D printing filament — PLA, PETG, TPU, ASA, ABS, nylon or PC — in three plain steps, checked against your printer. English, Türkçe, Nederlands." />
 <link rel="icon" href="data:," />
 <title>Filament Selector — PLA, PETG, TPU, ASA, ABS, Nylon, PC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,17 +35,30 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   button{font:inherit; cursor:pointer; min-height:2.25rem}
-  button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:8px}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:8px}
   a{color:var(--accent); font-weight:600}
   h1,h2,h3{font-family:"Archivo",system-ui,sans-serif; line-height:1.08; margin:0}
   .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 
+  /* ---------- top bar: language + advanced ---------- */
+  .topbar{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between; padding:10px 20px; max-width:1180px; margin:0 auto}
+  .lang-seg{display:flex; border:1.5px solid var(--line2); border-radius:999px; overflow:hidden; background:var(--panel)}
+  .lang-seg button{border:none; background:transparent; color:var(--ink); font-weight:700; padding:8px 16px; font-size:.92rem}
+  .lang-seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+  .adv-toggle{display:flex; align-items:center; gap:10px; font-weight:700; font-size:.93rem; background:none; border:none; color:var(--ink); padding:6px 2px; text-align:left}
+  .adv-toggle small{display:block; font-weight:500; color:var(--muted); font-size:.78rem}
+  .switch{width:48px; height:27px; border-radius:99px; background:var(--chip); border:1.5px solid var(--line2); position:relative; flex:none; transition:background .2s ease}
+  .switch::after{content:""; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:var(--panel); box-shadow:0 1px 4px rgba(0,0,0,.3); transition:left .2s ease}
+  .adv-toggle[aria-pressed="true"] .switch{background:var(--accent); border-color:var(--accent)}
+  .adv-toggle[aria-pressed="true"] .switch::after{left:23px}
+
   /* ---------- hero ---------- */
-  .hero{padding:44px 0 30px}
+  .hero{padding:38px 0 26px}
   .hero-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:36px; align-items:center}
   .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px}
-  h1{font-size:clamp(2.3rem,6vw,4rem); font-weight:900; letter-spacing:-.02em}
+  h1{font-size:clamp(2.2rem,6vw,3.8rem); font-weight:900; letter-spacing:-.02em}
   h1 .hl{color:var(--accent)}
   .lede{font-size:1.13rem; color:var(--muted); max-width:36rem; margin:18px 0 24px}
   .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
@@ -56,6 +69,7 @@
   }
   .btn:hover{border-color:var(--accent); transform:translateY(-1px)}
   .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+  .btn.small{padding:9px 16px; font-size:.92rem}
   .hero-note{margin:18px 0 0; font-size:.92rem; color:var(--muted)}
   .hero-note strong{color:var(--ink)}
 
@@ -67,10 +81,7 @@
       repeating-radial-gradient(circle at center, var(--c) 0 7px, color-mix(in srgb,var(--c) 72%, #000) 7px 9px);
     box-shadow:inset 0 0 0 10px color-mix(in srgb,var(--c) 55%, #000), 0 22px 38px rgba(10,18,28,.28);
   }
-  .spool::after{
-    content:""; position:absolute; inset:38%; border-radius:50%;
-    background:var(--panel); box-shadow:inset 0 0 0 3px var(--line2);
-  }
+  .spool::after{content:""; position:absolute; inset:38%; border-radius:50%; background:var(--panel); box-shadow:inset 0 0 0 3px var(--line2)}
   .spool.s1{--c:#2e9e6b; left:0; top:64px; z-index:1}
   .spool.s2{--c:#e85a17; left:31%; top:0; z-index:3; width:216px; height:216px}
   .spool.s3{--c:#2b6cb0; right:0; top:78px; z-index:2}
@@ -83,7 +94,7 @@
 
   /* ---------- sections ---------- */
   section{padding:34px 0}
-  .sec-head{max-width:44rem; margin-bottom:22px}
+  .sec-head{max-width:46rem; margin-bottom:22px}
   h2{font-size:clamp(1.6rem,3.6vw,2.3rem); font-weight:800; letter-spacing:-.015em}
   .sec-head p{color:var(--muted); margin:10px 0 0}
   .panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
@@ -93,19 +104,18 @@
   .controls{padding:28px; border-right:1px solid var(--line)}
   .results{padding:28px; background:var(--panel2)}
   .presets-label,.q-label{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-  .presets{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 26px}
+  .presets{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 8px}
   .preset{
-    padding:9px 14px; border-radius:999px; border:1.5px solid var(--line2);
-    background:var(--panel); color:var(--ink); font-weight:600; font-size:.92rem;
+    padding:10px 15px; border-radius:999px; border:1.5px solid var(--line2);
+    background:var(--panel); color:var(--ink); font-weight:700; font-size:.94rem;
   }
   .preset:hover{border-color:var(--accent)}
   .preset[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .presets-hint{color:var(--muted); font-size:.9rem; margin:0 0 24px}
   .question{margin-bottom:22px}
-  .question:last-child{margin-bottom:4px}
   .q-head{display:flex; align-items:baseline; gap:10px; margin-bottom:9px}
   .q-num{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent); font-size:.85rem}
-  .q-title{font-weight:700; font-size:1.02rem}
-  .q-hint{color:var(--muted); font-size:.88rem; margin:-4px 0 10px 34px}
+  .q-title{font-weight:700; font-size:1.05rem}
   .pills{display:flex; flex-wrap:wrap; gap:8px; margin-left:34px}
   .pill{
     padding:9px 15px; border-radius:12px; border:1.5px solid var(--line2);
@@ -116,35 +126,68 @@
   .pill[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
   .pill[aria-pressed="true"] small{color:inherit; opacity:.85}
 
-  .top-pick{
-    border:2px solid var(--accent); border-radius:16px; padding:22px; background:var(--panel);
-    position:relative; overflow:hidden;
-  }
+  .printer-box{border:1.5px dashed var(--line2); border-radius:14px; padding:18px; margin-top:26px; background:var(--panel2)}
+  .printer-box h3{font-size:1.05rem; font-weight:800; margin-bottom:4px}
+  .printer-box .pb-hint{color:var(--muted); font-size:.9rem; margin:0 0 14px}
+  .hw-row{margin-bottom:14px}
+  .hw-row:last-child{margin-bottom:2px}
+  .hw-label{font-weight:700; font-size:.93rem; display:block; margin-bottom:7px}
+  .hw-pills{display:flex; flex-wrap:wrap; gap:7px}
+  .hw-pill{padding:7px 13px; border-radius:999px; border:1.5px solid var(--line2); background:var(--panel); color:var(--ink); font-weight:600; font-size:.9rem}
+  .hw-pill:hover{border-color:var(--accent)}
+  .hw-pill[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+  /* ---------- results ---------- */
+  .design-line{font-size:.92rem; color:var(--muted); margin:0 0 14px}
+  .design-line strong{color:var(--ink)}
+  .top-pick{border:2px solid var(--accent); border-radius:16px; padding:22px; background:var(--panel); position:relative; overflow:hidden}
   .top-pick::before{content:""; position:absolute; inset:0 auto 0 0; width:8px; background:var(--pick,#e85a17)}
   .pick-kicker{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--accent)}
-  .pick-name{font-family:"Archivo",sans-serif; font-size:2.5rem; font-weight:900; line-height:1; margin:6px 0 2px}
+  .pick-name{font-family:"Archivo",sans-serif; font-size:2.6rem; font-weight:900; line-height:1; margin:6px 0 2px}
   .pick-full{color:var(--muted); font-size:.95rem}
-  .pick-score{display:flex; align-items:center; gap:12px; margin:16px 0 4px}
-  .score-num{font-family:"Archivo",sans-serif; font-size:1.7rem; font-weight:800}
-  .score-bar{flex:1; height:10px; border-radius:99px; background:var(--chip); overflow:hidden}
-  .score-fill{height:100%; border-radius:99px; background:var(--pick,#e85a17); transition:width .45s ease}
-  .pick-why{margin:12px 0 0; padding:0; list-style:none}
+  .pick-why{margin:14px 0 0; padding:0; list-style:none}
   .pick-why li{padding:5px 0 5px 26px; position:relative}
   .pick-why li::before{content:"✓"; position:absolute; left:2px; color:var(--good); font-weight:800}
   .pick-why li.warn::before{content:"!"; color:var(--warn)}
-  .pick-settings{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .numbers{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:18px}
+  .num{background:var(--chip); border-radius:11px; padding:10px 12px}
+  .num .n-label{display:block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+  .num .n-val{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.95rem}
+  .pick-settings{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
   .setting-chip{background:var(--chip); border-radius:9px; padding:6px 11px; font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-weight:600}
   .pick-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
-  .btn.small{padding:9px 16px; font-size:.92rem}
+  .no-fit{border:1.5px solid var(--warn); background:var(--panel); border-radius:14px; padding:16px 18px; margin-bottom:14px; font-weight:600}
+  .no-fit strong{color:var(--warn)}
 
-  .rank-title{margin:26px 0 12px; font-weight:800; font-family:"Archivo",sans-serif; font-size:1.05rem}
-  .rank-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .alt-title{margin:26px 0 12px; font-weight:800; font-family:"Archivo",sans-serif; font-size:1.08rem}
+  .alt-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .alt{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; position:relative; overflow:hidden}
+  .alt::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--c)}
+  .alt h4{font-family:"Archivo",sans-serif; font-size:1.35rem; font-weight:900; margin:4px 0 2px}
+  .alt .alt-why{font-size:.9rem; color:var(--muted); margin:6px 0 10px}
+  .alt .alt-nums{font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; line-height:1.7}
+  .alt .btn{margin-top:12px}
+
+  .ruled{margin-top:24px}
+  .ruled h4{font-family:"Archivo",sans-serif; font-size:1rem; font-weight:800; margin:0 0 10px}
+  .ruled-list{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+  .ruled-list li{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:9px 13px; font-size:.92rem}
+  .ruled-list .r-name{font-weight:800; font-family:"Archivo",sans-serif; color:var(--muted); text-decoration:line-through; text-decoration-thickness:2px}
+  .ruled-list .r-why{color:var(--bad); font-weight:600}
+  .result-note{font-size:.87rem; color:var(--muted); margin:16px 2px 0}
+  .copy-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px}
+  .copy-ok{color:var(--good); font-weight:700; font-size:.92rem}
+
+  details.all-ranked{margin-top:20px}
+  details.all-ranked summary{cursor:pointer; font-weight:800; font-family:"Archivo",sans-serif; padding:8px 2px}
+  .rank-list{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
   .rank-row{
-    display:grid; grid-template-columns:26px 86px 1fr 48px; align-items:center; gap:10px;
+    display:grid; grid-template-columns:26px 92px 1fr 48px; align-items:center; gap:10px;
     background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px;
     width:100%; text-align:left; color:var(--ink);
   }
   .rank-row:hover{border-color:var(--accent)}
+  .rank-row.out{opacity:.62}
   .rank-pos{font-family:"IBM Plex Mono",monospace; color:var(--muted); font-weight:600}
   .rank-name{font-weight:800; font-family:"Archivo",sans-serif; display:flex; align-items:center; gap:8px}
   .dot{width:12px; height:12px; border-radius:50%; background:var(--c); flex:none; box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
@@ -152,15 +195,11 @@
   .rank-fill{height:100%; background:var(--c); border-radius:99px; transition:width .45s ease}
   .rank-score{font-family:"IBM Plex Mono",monospace; font-weight:600; text-align:right}
   .rank-flag{grid-column:2 / -1; font-size:.85rem; color:var(--bad); font-weight:600}
-  .rank-note{font-size:.88rem; color:var(--muted); margin:14px 2px 0}
 
   /* ---------- material cards ---------- */
   .filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px}
   .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); gap:16px}
-  .card{
-    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
-    padding:22px; display:flex; flex-direction:column; gap:10px; position:relative;
-  }
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; gap:10px; position:relative}
   .card::before{content:""; position:absolute; inset:0 0 auto 0; height:6px; border-radius:var(--radius) var(--radius) 0 0; background:var(--c)}
   .card-top{display:flex; align-items:center; gap:14px; margin-top:4px}
   .mini-spool{
@@ -172,9 +211,11 @@
   .mini-spool::after{content:""; position:absolute; inset:36%; border-radius:50%; background:var(--panel); box-shadow:inset 0 0 0 2px var(--line2)}
   .card h3{font-size:1.45rem; font-weight:900}
   .card .full{color:var(--muted); font-size:.86rem}
+  .adv-badge{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 8px; margin-left:8px; vertical-align:middle}
   .card .tagline{font-weight:600; margin:0}
+  .card .card-nums{font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-weight:600; background:var(--chip); border-radius:10px; padding:9px 12px; line-height:1.75}
   .meters{display:grid; gap:7px; margin:4px 0}
-  .meter{display:grid; grid-template-columns:92px 1fr 34px; align-items:center; gap:9px; font-size:.85rem}
+  .meter{display:grid; grid-template-columns:96px 1fr 40px; align-items:center; gap:9px; font-size:.85rem}
   .meter .m-label{color:var(--muted); font-weight:600}
   .meter .m-track{height:7px; background:var(--chip); border-radius:99px; overflow:hidden}
   .meter .m-fill{height:100%; background:var(--c); border-radius:99px}
@@ -194,25 +235,21 @@
   .detail-close{margin-left:auto}
   .detail-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:26px; margin-top:16px}
   .detail h4{margin:0 0 10px; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-family:"IBM Plex Mono",monospace}
-  .detail ul{margin:0; padding-left:18px}
-  .detail li{margin:5px 0}
+  .detail p{margin:0 0 14px}
   .spec-table{width:100%; border-collapse:collapse; font-size:.93rem}
   .spec-table td{padding:7px 0; border-bottom:1px solid var(--line); vertical-align:top}
-  .spec-table td:first-child{color:var(--muted); font-weight:600; padding-right:14px; white-space:nowrap}
+  .spec-table td:first-child{color:var(--muted); font-weight:600; padding-right:14px}
   .spec-table td:last-child{font-family:"IBM Plex Mono",monospace; font-size:.88rem; text-align:right}
 
-  /* ---------- compare ---------- */
+  /* ---------- compare + sheet ---------- */
   .compare-scroll{overflow:hidden}
   .compare-table{width:100%; border-collapse:collapse; font-size:.94rem; table-layout:fixed}
   .compare-table th,.compare-table td{padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:break-word}
   .compare-table thead th{font-family:"Archivo",sans-serif; font-size:1.2rem; font-weight:900; border-bottom:3px solid var(--c,var(--line2))}
   .compare-table thead th:first-child{width:22%}
   .compare-table tbody th{color:var(--muted); font-weight:600}
-  .compare-table td{font-weight:500}
   .compare-table .best-cell{font-weight:800}
   .compare-hint{color:var(--muted); font-size:.92rem; margin:14px 2px 0}
-
-  /* ---------- settings cheat sheet ---------- */
   .sheet{width:100%; border-collapse:collapse; font-size:.94rem}
   .sheet th,.sheet td{padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
   .sheet thead th{font-family:"IBM Plex Mono",monospace; font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
@@ -220,22 +257,17 @@
   .sheet td{font-family:"IBM Plex Mono",monospace; font-size:.87rem}
   .sheet td.note{font-family:"Public Sans",sans-serif; font-size:.9rem; color:var(--muted)}
 
-  /* ---------- buying guide ---------- */
+  /* ---------- buying + safety ---------- */
   .buy-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .buy{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
   .buy .buy-kicker{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
   .buy h3{font-size:1.3rem; font-weight:800; margin:8px 0 10px}
   .buy p{color:var(--muted); margin:0 0 12px; font-size:.95rem}
-  .buy .spools{font-weight:800; font-family:"Archivo",sans-serif}
-
-  .safety{
-    margin-top:26px; border:1.5px dashed var(--line2); border-radius:var(--radius);
-    padding:22px 26px; background:var(--panel2);
-  }
+  .buy .spools{font-weight:800; font-family:"Archivo",sans-serif; color:var(--ink)}
+  .safety{margin-top:26px; border:1.5px dashed var(--line2); border-radius:var(--radius); padding:22px 26px; background:var(--panel2)}
   .safety h3{font-size:1.1rem; font-weight:800; margin-bottom:8px}
   .safety p{margin:6px 0; color:var(--muted); font-size:.95rem}
   .safety strong{color:var(--ink)}
-
   footer{padding:30px 0 44px; border-top:1px solid var(--line); margin-top:20px}
   .foot{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center; color:var(--muted); font-size:.93rem}
   .foot .brand{font-weight:700; color:var(--ink)}
@@ -251,15 +283,17 @@
   }
   @media (max-width:620px){
     .wrap{padding:0 14px}
-    .hero{padding:30px 0 18px}
+    .topbar-in{padding:10px 14px}
+    .hero{padding:28px 0 18px}
     .controls,.results{padding:20px 16px}
-    .pills,.q-hint{margin-left:0}
+    .pills{margin-left:0}
     .pill{flex:1 1 44%; padding:11px 12px}
-    .rank-row{grid-template-columns:22px 78px 1fr 44px; padding:10px 11px; gap:8px}
+    .numbers{grid-template-columns:1fr 1fr}
+    .alt-grid{grid-template-columns:1fr}
+    .rank-row{grid-template-columns:22px 84px 1fr 44px; padding:10px 11px; gap:8px}
     .detail{padding:20px 16px}
-    .compare-table th,.compare-table td{padding:10px 8px; font-size:.86rem}
+    .compare-table th,.compare-table td{padding:10px 8px; font-size:.85rem}
     .compare-table thead th{font-size:1rem}
-    .compare-table tbody th{width:24%}
     .sheet thead{display:none}
     .sheet tr{display:block; padding:14px 16px; border-bottom:1px solid var(--line)}
     .sheet th,.sheet td{display:flex; justify-content:space-between; gap:16px; border:none; padding:4px 0; text-align:right}
@@ -272,27 +306,40 @@
     .tag2{left:34%}
   }
   @media print{
-    .hero-actions,.filters,.card-actions,.pick-actions,.detail-close{display:none!important}
+    .topbar,.hero-actions,.filters,.card-actions,.pick-actions,.detail-close,.copy-row{display:none!important}
     body{background:#fff}
     .panel,.card,.buy{box-shadow:none}
   }
 </style>
 </head>
 <body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="lang-seg" role="group" aria-label="Language / Dil / Taal" id="lang-seg">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="tr">Türkçe</button>
+      <button type="button" data-lang="nl">Nederlands</button>
+    </div>
+    <button type="button" class="adv-toggle" id="adv-toggle" aria-pressed="false">
+      <span class="switch" aria-hidden="true"></span>
+      <span><span id="adv-label">Advanced materials</span><small id="adv-sub">PLA+, PLA-CF, PETG-CF, PCTG</small></span>
+    </button>
+  </div>
+</div>
+
 <main>
-  <!-- ================= HERO ================= -->
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">3D printing · Materials</p>
-        <h1>Which filament should you <span class="hl">actually</span> print?</h1>
-        <p class="lede">PLA, PETG, TPU, ASA, ABS, nylon or PC — the right choice depends on heat, sunlight, flexibility and your printer, not on habit. Answer five questions and get a ranked recommendation with the print settings to go with it.</p>
+        <p class="eyebrow" id="hero-eyebrow"></p>
+        <h1 id="hero-title"></h1>
+        <p class="lede" id="hero-lede"></p>
         <div class="hero-actions">
-          <a class="btn primary" href="#selector">Find my filament</a>
-          <a class="btn" href="#compare">Compare materials</a>
-          <a class="btn" href="#settings">Settings cheat sheet</a>
+          <a class="btn primary" href="#selector" id="hero-cta1"></a>
+          <a class="btn" href="#compare" id="hero-cta2"></a>
+          <a class="btn" href="#settings" id="hero-cta3"></a>
         </div>
-        <p class="hero-note"><strong>Rule of thumb:</strong> PLA for looks, PETG for everyday functional parts, ASA outdoors, TPU when it must bend, nylon and PC when it gets serious.</p>
+        <p class="hero-note" id="hero-note"></p>
       </div>
       <div class="spool-stage" aria-hidden="true">
         <div class="spool s1"></div>
@@ -305,109 +352,71 @@
     </div>
   </header>
 
-  <!-- ================= SELECTOR ================= -->
   <section id="selector">
     <div class="wrap">
       <div class="sec-head">
-        <h2>The selector</h2>
-        <p>Start from a typical job, or answer the five questions for your part. The ranking updates instantly — hard limits like heat and flexibility can rule a material out completely.</p>
+        <h2 id="sel-title"></h2>
+        <p id="sel-intro"></p>
       </div>
-
       <div class="panel selector">
         <div class="controls">
-          <span class="presets-label" id="presets-label">Start from a job</span>
-          <div class="presets" role="group" aria-labelledby="presets-label" id="presets"></div>
+          <span class="presets-label" id="presets-label"></span>
+          <div class="presets" role="group" id="presets"></div>
+          <p class="presets-hint" id="presets-hint"></p>
           <div id="questions"></div>
+          <div class="printer-box" id="printer-box"></div>
         </div>
-
-        <div class="results" aria-live="polite">
-          <div class="top-pick" id="top-pick"></div>
-          <h3 class="rank-title">All seven, ranked for your part</h3>
-          <ol class="rank-list" id="rank-list"></ol>
-          <p class="rank-note">Tap any material in the ranking to see its full profile below. Scores weigh your answers — a material flagged in red will likely fail in that condition, whatever its score.</p>
-        </div>
+        <div class="results" aria-live="polite" id="results"></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= MATERIALS ================= -->
   <section id="materials">
     <div class="wrap">
       <div class="sec-head">
-        <h2>The seven materials</h2>
-        <p>Typical values for standard (unfilled) grades. Brands differ — always check the datasheet of your spool, especially for nylon and PC blends.</p>
+        <h2 id="mat-title"></h2>
+        <p id="mat-intro"></p>
       </div>
-      <div class="filters" role="group" aria-label="Filter materials" id="filters"></div>
+      <div class="filters" role="group" id="filters"></div>
       <div class="cards" id="cards"></div>
       <div class="panel detail" id="detail" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- ================= COMPARE ================= -->
   <section id="compare">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Side by side</h2>
-        <p>Pick up to three materials with the <strong>Compare</strong> button on their cards. The strongest value in each row is shown in bold.</p>
+        <h2 id="cmp-title"></h2>
+        <p id="cmp-intro"></p>
       </div>
       <div class="panel compare-scroll" id="compare-box"></div>
       <p class="compare-hint" id="compare-hint"></p>
     </div>
   </section>
 
-  <!-- ================= SETTINGS ================= -->
   <section id="settings">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Print settings cheat sheet</h2>
-        <p>Sensible starting points for a 0.4&nbsp;mm nozzle. Tune from here: if layers split, go hotter and slower; if it strings or sags, go cooler and add fan.</p>
+        <h2 id="set-title"></h2>
+        <p id="set-intro"></p>
       </div>
       <div class="panel compare-scroll">
         <table class="sheet" id="sheet">
-          <thead>
-            <tr><th>Material</th><th>Nozzle</th><th>Bed</th><th>Enclosure</th><th>Drying</th><th>Fan</th><th>First thing to get right</th></tr>
-          </thead>
+          <thead><tr id="sheet-head"></tr></thead>
           <tbody></tbody>
         </table>
       </div>
-
-      <div class="safety">
-        <h3>Before you print</h3>
-        <p><strong>Ventilate ABS, ASA and PC.</strong> They release styrene and other fumes while printing — an enclosure with extraction, or at minimum a well-ventilated room away from where you sit all day.</p>
-        <p><strong>Dry nylon, PC and PETG.</strong> Wet filament pops, strings and loses layer strength. Nylon can absorb enough moisture in a day to ruin a print; keep it in a dry box and print from it.</p>
-        <p><strong>Heat numbers are “keeps its shape under light load”,</strong> not melting points. A PLA part in a parked car or near a motor will soften and creep long before it melts. When in doubt, go one material class higher.</p>
-        <p><strong>Food contact:</strong> FDM layer lines harbour bacteria and most filaments are not certified food-safe as printed. Use a food-safe coating or a different process for anything that touches food repeatedly.</p>
-      </div>
+      <div class="safety" id="safety"></div>
     </div>
   </section>
 
-  <!-- ================= BUYING ================= -->
   <section id="buying">
     <div class="wrap">
       <div class="sec-head">
-        <h2>If you only buy a few spools</h2>
-        <p>You do not need all seven. These three kits cover almost everything, in the order most people actually need them.</p>
+        <h2 id="buy-title"></h2>
+        <p id="buy-intro"></p>
       </div>
-      <div class="buy-grid">
-        <article class="buy">
-          <span class="buy-kicker">Kit 1 · Start here</span>
-          <h3>The everyday shelf</h3>
-          <p class="spools">PLA + PETG</p>
-          <p>PLA for prototypes, models and anything where surface finish matters. PETG the moment the part has a job: brackets, clips, enclosures, anything that gets warm, wet or knocked. Both print happily on an open printer.</p>
-        </article>
-        <article class="buy">
-          <span class="buy-kicker">Kit 2 · Add for outdoors</span>
-          <h3>The weatherproof shelf</h3>
-          <p class="spools">+ ASA + TPU</p>
-          <p>ASA replaces ABS for anything that lives outside — UV and rain will not chalk or crack it. TPU covers feet, gaskets, grips, phone cases and anything that must flex instead of snap. An enclosure makes ASA much easier.</p>
-        </article>
-        <article class="buy">
-          <span class="buy-kicker">Kit 3 · Engineering</span>
-          <h3>The serious shelf</h3>
-          <p class="spools">+ Nylon (PA) + PC</p>
-          <p>Nylon for gears, hinges and parts that take repeated impact; PC for heat and stiffness. Both demand a dry box, an enclosure and a hotend that honestly reaches 280–300&nbsp;°C. Carbon-filled grades add stiffness and reduce warping.</p>
-        </article>
-      </div>
+      <div class="buy-grid" id="buy-grid"></div>
     </div>
   </section>
 </main>
@@ -415,543 +424,864 @@
 <footer>
   <div class="wrap foot">
     <span class="brand">Filament Selector</span>
-    <span>Typical values for standard grades — your spool’s datasheet wins.</span>
-    <span>Built by <a href="https://www.bircans.com/guven">Guven Bircan</a> · mechanical engineering, manufacturing &amp; practical 3D printing</span>
+    <span id="foot-note"></span>
+    <span id="foot-credit"></span>
   </div>
 </footer>
 
 <script>
 "use strict";
-
 /* ============================================================
-   Material data — typical values for standard unfilled grades
-   heatC  : keeps shape under light load, approx. °C
-   ease/strength/impact/flex/uv/finish : 1 (low) – 5 (high)
-   cost   : 1 (cheap) – 5 (expensive)
-   enclosureNeed : 0 none · 1 recommended · 2 required
+   Filament Selector v2
+   3 plain steps + your-printer checks. Materials that cannot
+   survive the job — or cannot be printed on your printer — are
+   ruled out with a plain reason, never just ranked lower.
+   Numbers are typical ranges for standard grades; the spool
+   datasheet wins. State lives in the URL hash, so a link
+   re-opens the same answer.
    ============================================================ */
 var MATERIALS = [
-  {
-    id:"pla", name:"PLA", full:"Polylactic acid", color:"#2e9e6b",
-    tagline:"The easy, good-looking default — until it gets warm.",
-    best:"Prototypes, models, display pieces, jigs used at room temperature, anything where a clean surface matters most.",
-    watch:"Softens around 55 °C — a parked car or a sunny windowsill will warp it.",
-    nozzle:"190–220 °C", bed:"50–60 °C", enclosure:"Not needed", enclosureNeed:0,
-    drying:"Rarely needed", fan:"100%", heatC:52, tg:"~60 °C", tensile:"50–60 MPa",
-    ease:5, strength:3, impact:2, flex:1, uv:2, finish:5, cost:1, warp:"Very low",
-    chemical:"Poor — attacked by many solvents",
-    pros:["Easiest material to print well, even on a basic open printer","Sharp detail, low warping, huge colour choice, cheap","Stiff and strong enough for most indoor parts"],
-    cons:["Low heat resistance — softens near 55 °C","Brittle: snaps rather than bends under impact","Degrades outdoors in sun and moisture over time"],
-    tip:"Keep the enclosure door open — PLA heat-creeps and clogs in a hot chamber.",
-    tags:["easy"]
-  },
-  {
-    id:"petg", name:"PETG", full:"Glycol-modified PET", color:"#e85a17",
-    tagline:"The everyday functional workhorse.",
-    best:"Brackets, enclosures, clips, garden and workshop parts, anything warm, wet or knocked around indoors.",
-    watch:"Strings if wet or too hot — dry it and tune retraction.",
-    nozzle:"230–250 °C", bed:"70–85 °C", enclosure:"Not needed", enclosureNeed:0,
-    drying:"Recommended", fan:"30–60%", heatC:70, tg:"~80 °C", tensile:"45–55 MPa",
-    ease:4, strength:4, impact:4, flex:2, uv:3, finish:4, cost:2, warp:"Low",
-    chemical:"Good — resists water, oils, weak acids",
-    pros:["Tough and slightly flexible — bends before it breaks","Handles warmth, water and chemicals far better than PLA","Still prints on an open printer with little warping"],
-    cons:["Prone to stringing and blobs if wet or overheated","Sticks too well to some beds — use glue stick as a release layer","Softer surface scratches more easily than PLA"],
-    tip:"Dry at 65 °C for 4–6 h if you hear popping or see stringing you cannot tune out.",
-    tags:["easy","functional"]
-  },
-  {
-    id:"tpu", name:"TPU", full:"Thermoplastic polyurethane (95A)", color:"#8b5cf6",
-    tagline:"Rubber-like: bends, grips and absorbs shocks.",
-    best:"Feet, gaskets, grips, phone cases, bumpers, hinges that flex, anything that must not snap.",
-    watch:"Print slow. Soft grades need a direct-drive extruder.",
-    nozzle:"210–240 °C", bed:"40–60 °C", enclosure:"Not needed", enclosureNeed:0,
-    drying:"Recommended", fan:"60–100%", heatC:65, tg:"— (elastomer)", tensile:"30–40 MPa",
-    ease:3, strength:3, impact:5, flex:5, uv:3, finish:3, cost:3, warp:"Very low",
-    chemical:"Good — oils and greases OK",
-    pros:["Truly flexible and almost unbreakable in normal use","Excellent layer adhesion and abrasion resistance","Great grip and vibration damping"],
-    cons:["Slow to print; bridges and overhangs sag","Bowden extruders struggle with softer grades","Not for stiff or precise load-bearing parts"],
-    tip:"Start at 25–35 mm/s, retraction near zero, and dry it — TPU loves moisture.",
-    tags:["flexible","functional"]
-  },
-  {
-    id:"asa", name:"ASA", full:"Acrylonitrile styrene acrylate", color:"#2b6cb0",
-    tagline:"ABS toughness that survives sunlight.",
-    best:"Outdoor housings, garden and car parts, signs, anything living in UV and rain for years.",
-    watch:"Fumes while printing — ventilate. Enclosure strongly recommended.",
-    nozzle:"240–270 °C", bed:"90–110 °C", enclosure:"Recommended", enclosureNeed:1,
-    drying:"Sometimes", fan:"0–30%", heatC:95, tg:"~100 °C", tensile:"45–55 MPa",
-    ease:3, strength:4, impact:4, flex:2, uv:5, finish:4, cost:3, warp:"Medium",
-    chemical:"Good — weather, water, many chemicals",
-    pros:["Best UV and weather resistance of the common filaments","Heat resistance near 95 °C — survives a hot car interior","Tough, machinable, sands and paints well"],
-    cons:["Warps without an enclosure; needs a hot bed","Styrene fumes — ventilation is not optional","Fewer colours and higher price than PLA/PETG"],
-    tip:"A brim plus a warm enclosure (40–50 °C chamber) kills most warping.",
-    tags:["outdoor","functional","hot"]
-  },
-  {
-    id:"abs", name:"ABS", full:"Acrylonitrile butadiene styrene", color:"#d64545",
-    tagline:"The classic engineering plastic — indoors.",
-    best:"Enclosures, automotive interior parts, parts you will sand, glue or acetone-smooth.",
-    watch:"UV turns it brittle and yellow — choose ASA outdoors.",
-    nozzle:"240–270 °C", bed:"90–110 °C", enclosure:"Recommended", enclosureNeed:1,
-    drying:"Sometimes", fan:"0–30%", heatC:92, tg:"~105 °C", tensile:"40–50 MPa",
-    ease:2, strength:4, impact:4, flex:2, uv:1, finish:4, cost:2, warp:"High",
-    chemical:"Fair — acetone dissolves it (useful for smoothing)",
-    pros:["Tough, heat-resistant and cheap","Acetone vapour smoothing gives injection-moulded looks","Easy to glue, sand and paint"],
-    cons:["Warps and splits without an enclosure","Poor UV resistance — chalks and embrittles outside","Strong fumes while printing"],
-    tip:"If the part ever sees sunlight, print the same design in ASA instead.",
-    tags:["functional","hot"]
-  },
-  {
-    id:"nylon", name:"Nylon", full:"Polyamide — PA6 / PA12, often carbon-filled", color:"#0f766e",
-    tagline:"Gears, hinges and parts that take a beating.",
-    best:"Gears, living hinges, snap-fits, tool parts, anything with repeated impact or wear.",
-    watch:"Drinks moisture from the air — dry box is mandatory.",
-    nozzle:"250–290 °C", bed:"70–100 °C", enclosure:"Recommended", enclosureNeed:1,
-    drying:"Mandatory", fan:"0–30%", heatC:100, tg:"~50–70 °C*", tensile:"55–80 MPa",
-    ease:2, strength:5, impact:5, flex:3, uv:3, finish:3, cost:5, warp:"Medium–high",
-    chemical:"Excellent — oils, fuels, many solvents",
-    pros:["Highest toughness and fatigue life here — flexes thousands of times","Low friction and wear: the gear material","Carbon-filled grades are stiff, strong and warp less"],
-    cons:["Absorbs moisture fast; wet nylon prints terribly","Expensive, and PA6 warps without care (PA12 is gentler)","Absorbed water also softens the finished part"],
-    tip:"Dry at 70–80 °C, print from the dry box, and store it sealed with desiccant.",
-    tags:["functional","hot"]
-  },
-  {
-    id:"pc", name:"PC", full:"Polycarbonate", color:"#b7791f",
-    tagline:"Maximum heat and stiffness, maximum demands.",
-    best:"Hot environments, lamp and motor mounts, strong brackets, parts near engines or heaters.",
-    watch:"Needs 280–300 °C, a hot bed and an enclosure — or it will warp and split.",
-    nozzle:"270–310 °C", bed:"110–130 °C", enclosure:"Required", enclosureNeed:2,
-    drying:"Mandatory", fan:"0–20%", heatC:130, tg:"~145 °C", tensile:"60–75 MPa",
-    ease:1, strength:5, impact:4, flex:1, uv:3, finish:3, cost:4, warp:"High",
-    chemical:"Fair — attacked by some solvents and alkalis",
-    pros:["Highest heat resistance here — useful past 120 °C","Very stiff and strong, good impact resistance","Clear grades available for light pipes and covers"],
-    cons:["Hardest to print: warping, splitting, bed adhesion","Needs an all-metal hotend and high bed temperature","Must be dried; wet PC bubbles and weakens"],
-    tip:"PC blends print easier than pure PC but give up some heat resistance — check the datasheet.",
-    tags:["hot","functional"]
-  }
+{id:"pla",name:"PLA",full:"Polylactic acid",color:"#2e9e6b",adv:false,heat:52,nozzle:"190–220 °C",bed:"50–60 °C",price:"€15–25",req:200,enc:0,dry:0,hard:false,fan:"100%",warp:"vlow",ease:5,str:3,imp:2,flex:1,uv:2,fin:5,cost:1,tags:["easy"],
+ txt:{en:{tag:"The easy, good-looking default — until it gets warm.",best:"Prototypes, models, display pieces, room-temperature jigs, anything where a clean surface matters most.",watch:"Softens around 55 °C — a parked car or sunny windowsill will warp it.",tip:"Keep the enclosure door open — PLA heat-creeps and clogs in a hot chamber."},
+      tr:{tag:"Kolay ve şık varsayılan — ısınana kadar.",best:"Prototipler, modeller, sergilik parçalar, oda sıcaklığında kullanılan aparatlar, yüzey kalitesinin önemli olduğu her şey.",watch:"Yaklaşık 55 °C'de yumuşar — park halindeki araba veya güneşli pencere önü eğebilir.",tip:"Kabin kapağını açık tutun — PLA sıcak kabinde ısı sürünmesiyle tıkanır."},
+      nl:{tag:"De makkelijke, mooie standaard — tot het warm wordt.",best:"Prototypes, modellen, sierstukken, hulpstukken op kamertemperatuur, alles waar een nette afwerking telt.",watch:"Wordt zacht rond 55 °C — een geparkeerde auto of zonnige vensterbank vervormt het.",tip:"Laat de behuizing open — PLA verstopt door warmtekruip in een hete kamer."}}},
+{id:"petg",name:"PETG",full:"Glycol-modified PET",color:"#e85a17",adv:false,heat:70,nozzle:"230–250 °C",bed:"70–85 °C",price:"€18–28",req:235,enc:0,dry:1,hard:false,fan:"30–60%",warp:"low",ease:4,str:4,imp:4,flex:2,uv:3,fin:4,cost:2,tags:["easy","functional"],
+ txt:{en:{tag:"The everyday functional workhorse.",best:"Brackets, enclosures, clips, garden and workshop parts — anything warm, wet or knocked around.",watch:"Strings if wet or too hot — dry it and tune retraction.",tip:"Dry at 65 °C for 4–6 h if you hear popping or cannot tune the stringing out."},
+      tr:{tag:"Günlük işlevsel parçaların iş atı.",best:"Braketler, kutular, klipsler, bahçe ve atölye parçaları — sıcak, ıslak veya darbe alan her şey.",watch:"Nemliyse veya çok sıcaksa ipliklenir — kurutun ve geri çekmeyi ayarlayın.",tip:"Çıtırtı duyuyorsanız veya ipliklenmeyi gideremiyorsanız 65 °C'de 4–6 saat kurutun."},
+      nl:{tag:"Het werkpaard voor functionele onderdelen.",best:"Beugels, behuizingen, clips, tuin- en werkplaatsdelen — alles wat warm, nat of gestoten wordt.",watch:"Trekt draden als het vochtig of te heet is — droog het en stel retractie af.",tip:"Droog 4–6 uur op 65 °C als je knetteren hoort of draden niet weg krijgt."}}},
+{id:"tpu",name:"TPU",full:"Thermoplastic polyurethane (95A)",color:"#8b5cf6",adv:false,heat:65,nozzle:"210–240 °C",bed:"40–60 °C",price:"€25–40",req:215,enc:0,dry:1,hard:false,fan:"60–100%",warp:"vlow",ease:3,str:3,imp:5,flex:5,uv:3,fin:3,cost:3,tags:["flexible","functional"],
+ txt:{en:{tag:"Rubber-like: bends, grips and absorbs shocks.",best:"Feet, gaskets, grips, phone cases, bumpers — anything that must flex instead of snap.",watch:"Print slow. Soft grades need a direct-drive extruder.",tip:"Start at 25–35 mm/s, retraction near zero, and dry it — TPU loves moisture."},
+      tr:{tag:"Kauçuk gibi: eğilir, tutar, darbeyi emer.",best:"Ayaklar, contalar, tutacaklar, telefon kılıfları, tamponlar — kırılmak yerine esnemesi gereken her şey.",watch:"Yavaş basın. Yumuşak tipler direct-drive ekstrüder ister.",tip:"25–35 mm/s ile başlayın, geri çekmeyi sıfıra yakın tutun ve kurutun — TPU nemi sever."},
+      nl:{tag:"Rubberachtig: buigt, grijpt en dempt schokken.",best:"Voetjes, pakkingen, grepen, telefoonhoesjes, bumpers — alles wat moet buigen in plaats van breken.",watch:"Print langzaam. Zachte soorten vragen een direct-drive extruder.",tip:"Start op 25–35 mm/s, retractie bijna nul, en droog het — TPU houdt van vocht."}}},
+{id:"asa",name:"ASA",full:"Acrylonitrile styrene acrylate",color:"#2b6cb0",adv:false,heat:95,nozzle:"240–270 °C",bed:"90–110 °C",price:"€25–40",req:250,enc:1,dry:1,hard:false,fan:"0–30%",warp:"med",ease:3,str:4,imp:4,flex:2,uv:5,fin:4,cost:3,tags:["outdoor","functional","hot"],
+ txt:{en:{tag:"ABS toughness that survives sunlight.",best:"Outdoor housings, garden and car parts, signs — anything living in UV and rain for years.",watch:"Fumes while printing — ventilate. Enclosure strongly recommended.",tip:"A brim plus a warm enclosure (40–50 °C chamber) kills most warping."},
+      tr:{tag:"Güneş ışığına dayanan ABS tokluğu.",best:"Dış mekân kutuları, bahçe ve araba parçaları, tabelalar — yıllarca UV ve yağmurda kalacak her şey.",watch:"Basım sırasında duman çıkarır — havalandırın. Kabin şiddetle önerilir.",tip:"Brim artı sıcak kabin (40–50 °C) eğilmenin çoğunu önler."},
+      nl:{tag:"ABS-taaiheid die zonlicht overleeft.",best:"Buitenbehuizingen, tuin- en auto-onderdelen, borden — alles dat jaren in UV en regen leeft.",watch:"Dampen tijdens het printen — ventileer. Behuizing sterk aanbevolen.",tip:"Een brim plus een warme behuizing (40–50 °C kamer) voorkomt de meeste kromtrek."}}},
+{id:"abs",name:"ABS",full:"Acrylonitrile butadiene styrene",color:"#d64545",adv:false,heat:92,nozzle:"240–270 °C",bed:"90–110 °C",price:"€18–30",req:250,enc:1,dry:1,hard:false,fan:"0–30%",warp:"high",ease:2,str:4,imp:4,flex:2,uv:1,fin:4,cost:2,tags:["functional","hot"],
+ txt:{en:{tag:"The classic engineering plastic — indoors.",best:"Enclosures, car-interior parts, parts you will sand, glue or acetone-smooth.",watch:"UV turns it brittle and yellow — choose ASA outdoors.",tip:"If the part ever sees sunlight, print the same design in ASA instead."},
+      tr:{tag:"Klasik mühendislik plastiği — iç mekân için.",best:"Kutular, araba iç parçaları, zımparalayacağınız, yapıştıracağınız veya asetonla düzelteceğiniz parçalar.",watch:"UV kırılganlaştırır ve sarartır — dış mekânda ASA seçin.",tip:"Parça güneş görecekse aynı tasarımı ASA ile basın."},
+      nl:{tag:"De klassieke technische kunststof — voor binnen.",best:"Behuizingen, auto-interieurdelen, delen die je schuurt, lijmt of met aceton glad maakt.",watch:"UV maakt het bros en geel — kies buiten ASA.",tip:"Ziet het deel ooit zonlicht, print hetzelfde ontwerp dan in ASA."}}},
+{id:"nylon",name:"Nylon",full:"Polyamide — PA6 / PA12",color:"#0f766e",adv:false,heat:100,nozzle:"250–290 °C",bed:"70–100 °C",price:"€40–80",req:260,enc:1,dry:2,hard:false,fan:"0–30%",warp:"medhigh",ease:2,str:5,imp:5,flex:3,uv:3,fin:3,cost:5,tags:["functional","hot"],
+ txt:{en:{tag:"Gears, hinges and parts that take a beating.",best:"Gears, living hinges, snap-fits, tool parts — anything with repeated impact or wear.",watch:"Drinks moisture from the air — a dry box is mandatory.",tip:"Dry at 70–80 °C, print from the dry box, store sealed with desiccant."},
+      tr:{tag:"Dişliler, menteşeler ve darbe alan parçalar.",best:"Dişliler, canlı menteşeler, geçmeli bağlantılar, alet parçaları — tekrarlı darbe veya aşınma olan her şey.",watch:"Havadan nem içer — kuru kutu şarttır.",tip:"70–80 °C'de kurutun, kuru kutudan basın, nem alıcıyla kapalı saklayın."},
+      nl:{tag:"Tandwielen, scharnieren en delen die klappen krijgen.",best:"Tandwielen, levende scharnieren, klikverbindingen, gereedschapsdelen — alles met herhaalde impact of slijtage.",watch:"Drinkt vocht uit de lucht — een droogbox is verplicht.",tip:"Droog op 70–80 °C, print vanuit de droogbox, bewaar afgesloten met droogmiddel."}}},
+{id:"pc",name:"PC",full:"Polycarbonate",color:"#b7791f",adv:false,heat:130,nozzle:"270–310 °C",bed:"110–130 °C",price:"€35–60",req:280,enc:2,dry:2,hard:false,fan:"0–20%",warp:"high",ease:1,str:5,imp:4,flex:1,uv:3,fin:3,cost:4,tags:["hot","functional"],
+ txt:{en:{tag:"Maximum heat and stiffness, maximum demands.",best:"Hot environments, lamp and motor mounts, strong brackets near engines or heaters.",watch:"Needs 280–300 °C, a hot bed and an enclosure — or it warps and splits.",tip:"PC blends print easier than pure PC but give up some heat resistance — check the datasheet."},
+      tr:{tag:"Azami ısı ve sertlik, azami talep.",best:"Sıcak ortamlar, lamba ve motor bağlantıları, motor veya ısıtıcı yakınındaki güçlü braketler.",watch:"280–300 °C, sıcak tabla ve kabin ister — yoksa eğilir ve ayrılır.",tip:"PC karışımları saf PC'den kolay basılır ama ısı dayanımından biraz verir — veri sayfasına bakın."},
+      nl:{tag:"Maximale hitte en stijfheid, maximale eisen.",best:"Hete omgevingen, lamp- en motorsteunen, sterke beugels bij motoren of verwarmingen.",watch:"Vraagt 280–300 °C, een heet bed en een behuizing — anders trekt het krom en splijt het.",tip:"PC-blends printen makkelijker dan puur PC maar leveren hittebestendigheid in — check het datablad."}}}
 ];
-
+MATERIALS.push(
+{id:"pla-plus",name:"PLA+",full:"Toughened PLA",color:"#57a773",adv:true,heat:57,nozzle:"200–230 °C",bed:"50–65 °C",price:"€18–30",req:205,enc:0,dry:0,hard:false,fan:"100%",warp:"vlow",ease:5,str:4,imp:3,flex:1,uv:2,fin:5,cost:2,tags:["easy","functional"],
+ txt:{en:{tag:"PLA that bends a little before it snaps.",best:"Everyday indoor parts where plain PLA feels too brittle — clips, brackets, toys.",watch:"Still a PLA: heat and sunlight remain its limits.",tip:"Print it 10 °C hotter than PLA for the best layer strength."},
+      tr:{tag:"Kırılmadan önce biraz eğilen PLA.",best:"Düz PLA'nın çok kırılgan geldiği günlük iç mekân parçaları — klipsler, braketler, oyuncaklar.",watch:"Hâlâ bir PLA: ısı ve güneş sınırları olmaya devam eder.",tip:"En iyi katman dayanımı için PLA'dan 10 °C sıcak basın."},
+      nl:{tag:"PLA dat een beetje buigt voor het breekt.",best:"Alledaagse binnendelen waar gewoon PLA te bros voelt — clips, beugels, speelgoed.",watch:"Nog steeds PLA: hitte en zon blijven de grenzen.",tip:"Print het 10 °C heter dan PLA voor de beste laagsterkte."}}},
+{id:"pla-cf",name:"PLA-CF",full:"Carbon-fibre PLA",color:"#3f4750",adv:true,heat:55,nozzle:"200–230 °C",bed:"50–60 °C",price:"€30–50",req:205,enc:0,dry:1,hard:true,fan:"80–100%",warp:"vlow",ease:4,str:4,imp:2,flex:1,uv:2,fin:4,cost:4,tags:["easy","functional"],
+ txt:{en:{tag:"Stiff, matte, dimensionally calm PLA.",best:"Jigs, fixtures, drone and RC frames, parts that must not flex or warp.",watch:"Carbon fibre eats a brass nozzle — hardened nozzle required. Still softens like PLA.",tip:"The matte finish hides layer lines; dry it if surfaces turn rough."},
+      tr:{tag:"Sert, mat, boyutsal olarak sakin PLA.",best:"Aparatlar, fikstürler, drone ve RC şasileri, esnememesi veya eğilmemesi gereken parçalar.",watch:"Karbon fiber pirinç nozulu yer — sertleştirilmiş nozul şart. Hâlâ PLA gibi yumuşar.",tip:"Mat yüzey katman çizgilerini gizler; yüzey pürüzlenirse kurutun."},
+      nl:{tag:"Stijf, mat, maatvast PLA.",best:"Mallen, opspanningen, drone- en RC-frames, delen die niet mogen buigen of kromtrekken.",watch:"Koolstofvezel eet een messing nozzle — geharde nozzle verplicht. Wordt nog steeds zacht als PLA.",tip:"De matte afwerking verbergt laaglijnen; droog het als het oppervlak ruw wordt."}}},
+{id:"petg-cf",name:"PETG-CF",full:"Carbon-fibre PETG",color:"#7a4a21",adv:true,heat:72,nozzle:"240–260 °C",bed:"70–85 °C",price:"€35–55",req:245,enc:0,dry:1,hard:true,fan:"30–60%",warp:"vlow",ease:4,str:5,imp:3,flex:1,uv:3,fin:4,cost:4,tags:["functional"],
+ txt:{en:{tag:"PETG stiffness, without the flex.",best:"Structural brackets, machine parts, enclosures that must stay flat and rigid.",watch:"Hardened nozzle required; less forgiving than plain PETG under impact.",tip:"Far less stringing and warping than plain PETG — a good first carbon blend."},
+      tr:{tag:"Esnemesiz PETG sertliği.",best:"Yapısal braketler, makine parçaları, düz ve sert kalması gereken kutular.",watch:"Sertleştirilmiş nozul şart; darbede düz PETG'den daha az affedicidir.",tip:"Düz PETG'den çok daha az ipliklenme ve eğilme — iyi bir ilk karbon karışımı."},
+      nl:{tag:"PETG-stijfheid, zonder de buiging.",best:"Structurele beugels, machinedelen, behuizingen die vlak en stijf moeten blijven.",watch:"Geharde nozzle verplicht; minder vergevingsgezind dan gewoon PETG bij impact.",tip:"Veel minder draden en kromtrek dan gewoon PETG — een goede eerste koolstofblend."}}},
+{id:"pctg",name:"PCTG",full:"Glycol-modified PCT",color:"#c2410c",adv:true,heat:75,nozzle:"240–270 °C",bed:"70–90 °C",price:"€30–45",req:245,enc:0,dry:1,hard:false,fan:"30–60%",warp:"low",ease:4,str:4,imp:5,flex:2,uv:3,fin:4,cost:3,tags:["easy","functional","hot"],
+ txt:{en:{tag:"PETG's tougher, more heat-proof sibling.",best:"Functional parts that take impacts, chemicals or extra warmth beyond PETG.",watch:"Costs more than PETG and likes to be dry.",tip:"If PETG almost works but cracks or softens, PCTG is the step up — no enclosure needed."},
+      tr:{tag:"PETG'nin daha tok, daha ısıya dayanıklı kardeşi.",best:"PETG'nin ötesinde darbe, kimyasal veya ekstra sıcaklık alan işlevsel parçalar.",watch:"PETG'den pahalıdır ve kuru olmayı sever.",tip:"PETG neredeyse oluyorsa ama çatlıyor veya yumuşuyorsa, bir üst basamak PCTG'dir — kabin gerekmez."},
+      nl:{tag:"De taaiere, hittebestendigere broer van PETG.",best:"Functionele delen die impact, chemicaliën of extra warmte boven PETG krijgen.",watch:"Duurder dan PETG en houdt van droog zijn.",tip:"Als PETG bijna werkt maar barst of zacht wordt, is PCTG de stap omhoog — geen behuizing nodig."}}}
+);
 var byId = {};
 MATERIALS.forEach(function(m){ byId[m.id] = m; });
 
-/* ============================================================
-   Selector state + questions
-   ============================================================ */
-var QUESTIONS = [
-  { key:"place", title:"Where will the part live?", hint:"Sunlight and weather rule some materials out on their own.",
-    options:[
-      {v:"indoor", label:"Indoors", sub:"home, office, workshop"},
-      {v:"outdoor", label:"Outdoors", sub:"sun, rain, frost"},
-      {v:"car", label:"Car / near heat", sub:"dashboard, motor, heater"}
-    ]},
-  { key:"heat", title:"How hot will it get?", hint:"Think worst case: a parked car in summer easily passes 70 °C inside.",
-    options:[
-      {v:40, label:"Under 50 °C", sub:"room temperature"},
-      {v:60, label:"50–70 °C", sub:"warm enclosure, sunlight"},
-      {v:85, label:"70–100 °C", sub:"car interior, near motors"},
-      {v:115, label:"Over 100 °C", sub:"engine bay, heaters"}
-    ]},
-  { key:"flex", title:"Must it bend?", hint:"Rigid and strong, or flexible and forgiving?",
-    options:[
-      {v:"rigid", label:"Rigid", sub:"hold shape under load"},
-      {v:"slight", label:"Slight flex", sub:"snap-fits, impact, clips"},
-      {v:"flexible", label:"Very flexible", sub:"rubber-like, gaskets, grips"}
-    ]},
-  { key:"printer", title:"What printer do you have?", hint:"An enclosure and a dry box unlock the engineering materials.",
-    options:[
-      {v:"open", label:"Open frame", sub:"no enclosure, ≤260 °C"},
-      {v:"enclosed", label:"Enclosed", sub:"chamber, ≤280 °C"},
-      {v:"pro", label:"Enclosed + dry box", sub:"300 °C hotend, drying"}
-    ]},
-  { key:"priority", title:"What matters most?", hint:"When two materials both work, this breaks the tie.",
-    options:[
-      {v:"ease", label:"Least hassle"},
-      {v:"strength", label:"Strongest part"},
-      {v:"cost", label:"Lowest cost"},
-      {v:"finish", label:"Best surface finish"}
-    ]}
-];
+/* ===================== UI text: EN / TR / NL ===================== */
+var STR = {
+en:{
+ adv:"Advanced materials", heroEyebrow:"3D printing · Materials",
+ heroTitle:'Which filament should you <span class="hl">actually</span> print?',
+ heroLede:"Pick a job, or answer three plain questions. We check the answer against your printer, so you never get recommended something you cannot print.",
+ cta1:"Find my filament", cta2:"Compare materials", cta3:"Settings cheat sheet",
+ heroNote:"<strong>Rule of thumb:</strong> PLA for looks, PETG for everyday functional parts, ASA outdoors, TPU when it must bend, nylon and PC when it gets serious.",
+ selTitle:"Three steps. One clear answer.",
+ selIntro:"Most people only need a job preset. The three questions and your printer do the rest — anything that would fail, or that your printer cannot print, is ruled out with the reason in plain words.",
+ presetsLabel:"Start from a job", presetsHint:"Tap a job and read the answer. Change any answer below and it updates instantly.",
+ step:"Step",
+ q1:"What are you making?", q2:"Where will it live?", q3:"What must it do?",
+ what_model:"A model or prototype", what_model_s:"looks and fit first",
+ what_functional:"A functional part", what_functional_s:"bracket, mount, holder",
+ what_case:"A case or cover", what_case_s:"box, enclosure, shell",
+ what_mechanical:"A mechanical part", what_mechanical_s:"gear, hinge, snap-fit",
+ what_flexible:"Something flexible", what_flexible_s:"grip, gasket, bumper",
+ where_indoor:"Indoors", where_indoor_s:"home, office, workshop",
+ where_outdoor:"Outdoors", where_outdoor_s:"sun, rain, frost",
+ where_car:"In a hot car", where_car_s:"or near a motor / heater",
+ must_bend:"Bend", must_bend_s:"flex instead of snapping",
+ must_strength:"Stay strong", must_strength_s:"hold shape under load",
+ must_heat:"Survive heat", must_heat_s:"hot days, warm machines",
+ must_easy:"Be easy & clean", must_easy_s:"least hassle, best finish",
+ printerTitle:"Your printer", printerHint:"So we never recommend something you cannot print.",
+ hwEnc:"Do you have an enclosure?", hwNoz:"What can your nozzle reach?", hwHard:"Hardened nozzle?", hwDry:"Can you dry filament?",
+ yes:"Yes", no:"No",
+ designFor:"Designing for about", designHeat:"°C worst case",
+ bestMatch:"Best match for your part", closest:"Closest option — read the warning",
+ noFit:"<strong>Nothing fully fits</strong> this job on your printer. This is the closest option; the ruled-out list below shows what would work and what it needs.",
+ alternatives:"Two good alternatives", altWhy:"Also works:", altBlocked:"If you change one thing:",
+ ruledTitle:"Ruled out for you — and why",
+ allRanked:"See all materials ranked",
+ typical:"Typical ranges for standard grades — your spool datasheet wins.",
+ linkNote:"Your answers are saved in the page link, so anyone opening it sees this same answer.",
+ copyResult:"Copy result", copied:"Copied ✓",
+ fullProfile:"Full profile", compareAlt:"Compare with runner-up",
+ nHdt:"Heat limit (HDT)", nNozzle:"Nozzle", nBed:"Bed", nPrice:"Price / kg",
+ enc0:"no enclosure needed", enc1:"enclosure recommended", enc2:"enclosure required",
+ dry0:"drying rarely needed", dry1:"drying recommended", dry2:"drying mandatory",
+ rHeat:"Too hot — it softens around {heat} °C and your part can see ~{need} °C.",
+ rEnc:"Needs an enclosure — without one it warps and the layers split.",
+ rNoz:"Your nozzle reaches {max} °C; this needs about {req} °C+.",
+ rHard:"Carbon fibre wears out a brass nozzle — needs a hardened nozzle.",
+ rDry:"Must be dried before printing, and you cannot dry filament.",
+ rRigid:"Too rigid — it would snap instead of bending.",
+ rSoft:"Too soft and flexible to hold this shape under load.",
+ rUv:"Sunlight makes it brittle and yellow outdoors.",
+ wHeatClose:"Close to its heat limit ({heat} °C) — keep it out of the hottest spots.",
+ wDry:"Dry it first if you can; wet filament strings and weakens.",
+ wEnc:"Prints better with an enclosure; expect some warping without one.",
+ wWatch:"Watch out: ",
+ whyHeat:"Comfortable at your temperature — keeps its shape to about {heat} °C.",
+ whyUv:"Excellent UV and weather resistance — built for years outdoors.",
+ whyUvOk:"Reasonable weather resistance for outdoor use.",
+ whyBend:"Truly flexible — bends and grips instead of snapping.",
+ whyStrong:"Stiff and tough under load.",
+ whyEasy:"Easy to print well on your printer.",
+ whyFinish:"Clean surface finish and sharp detail.",
+ whyCheap:"One of the cheapest spools on the shelf.",
+ whyPrinter:"Prints on your printer as it is.",
+ matTitle:"The materials", matIntro:"Typical values for standard (unfilled) grades. Brands differ — always check the datasheet of your spool, especially for nylon and PC blends.",
+ fAll:"All", fEasy:"Easy on an open printer", fOutdoor:"Outdoors / UV", fFlexible:"Flexible", fHot:"Heat resistant", fFunctional:"Functional parts",
+ mHeat:"Heat limit", mStrength:"Strength", mEase:"Ease", mUv:"UV / weather",
+ bestFor:"Best for", details:"Details", compare:"Compare", comparing:"✓ Comparing",
+ close:"Close", whyChoose:"Why choose it", settings:"Print settings", tip:"Workshop tip",
+ pHeat:"Heat limit (HDT)", pStrength:"Strength / impact", pFlex:"Flexibility", pUv:"UV / weather", pWarp:"Warping", pPrice:"Price / kg", pFan:"Part-cooling fan", pEnc:"Enclosure", pDry:"Drying",
+ warp_vlow:"Very low", warp_low:"Low", warp_med:"Medium", warp_medhigh:"Medium–high", warp_high:"High",
+ advBadge:"Advanced",
+ cmpTitle:"Side by side", cmpIntro:"Pick up to three materials with the <strong>Compare</strong> button on their cards. The strongest value in each row is shown in bold.",
+ cmpPick:"Choose at least two materials with the <strong>Compare</strong> button on their cards above.",
+ cmpOne:"selected — add one or two more.", cmpFull:"adding another material replaces the first one.", cmpMore:"you can add one more.",
+ cmpComparing:"Comparing",
+ cProperty:"PROPERTY", cBest:"Best for",
+ setTitle:"Print settings cheat sheet", setIntro:"Sensible starting points for a 0.4 mm nozzle. Tune from here: if layers split, go hotter and slower; if it strings or sags, go cooler and add fan.",
+ sMaterial:"Material", sFirst:"First thing to get right",
+ safetyTitle:"Before you print",
+ safety1:"<strong>Ventilate ABS, ASA and PC.</strong> They release styrene and other fumes while printing — an enclosure with extraction, or at minimum a well-ventilated room away from where you sit all day.",
+ safety2:"<strong>Dry nylon, PC and PETG.</strong> Wet filament pops, strings and loses layer strength. Nylon can absorb enough moisture in a day to ruin a print; keep it in a dry box and print from it.",
+ safety3:"<strong>Heat numbers are “keeps its shape under light load”,</strong> not melting points. A PLA part in a parked car or near a motor will soften and creep long before it melts. When in doubt, go one material class higher.",
+ safety4:"<strong>Food contact:</strong> FDM layer lines harbour bacteria and most filaments are not certified food-safe as printed. Use a food-safe coating or a different process for anything that touches food repeatedly.",
+ buyTitle:"If you only buy a few spools", buyIntro:"You do not need them all. These three shelves cover almost everything, in the order most people actually need them.",
+ buy1k:"Shelf 1 · Start here", buy1t:"The everyday shelf", buy1s:"PLA + PETG", buy1p:"PLA for prototypes, models and anything where surface finish matters. PETG the moment the part has a job: brackets, clips, enclosures, anything that gets warm, wet or knocked. Both print happily on an open printer.",
+ buy2k:"Shelf 2 · Add for outdoors", buy2t:"The weatherproof shelf", buy2s:"+ ASA + TPU", buy2p:"ASA replaces ABS for anything that lives outside — UV and rain will not chalk or crack it. TPU covers feet, gaskets, grips, phone cases and anything that must flex instead of snap. An enclosure makes ASA much easier.",
+ buy3k:"Shelf 3 · Engineering", buy3t:"The serious shelf", buy3s:"+ Nylon (PA) + PC", buy3p:"Nylon for gears, hinges and parts that take repeated impact; PC for heat and stiffness. Both demand a dry box, an enclosure and a hotend that honestly reaches 280–300 °C.",
+ footNote:"Typical values for standard grades — your spool’s datasheet wins.",
+ footCredit:'Built by <a href="https://www.bircans.com/guven">Guven Bircan</a> · mechanical engineering, manufacturing &amp; practical 3D printing',
+ preset_outdoor:"Outdoor bracket", preset_phone:"Phone case", preset_car:"Car part",
+ preset_proto:"Indoor prototype", preset_grip:"Grip / gasket", preset_gear:"Gear / hinge"
+},
+tr:{
+ adv:"Gelişmiş malzemeler", heroEyebrow:"3D baskı · Malzemeler",
+ heroTitle:'Hangi filamenti <span class="hl">gerçekten</span> basmalısınız?',
+ heroLede:"Bir iş seçin veya üç basit soruyu cevaplayın. Cevabı yazıcınıza göre kontrol ederiz; böylece basamayacağınız bir şey asla önerilmez.",
+ cta1:"Filamentimi bul", cta2:"Malzemeleri karşılaştır", cta3:"Ayarlar özet tablosu",
+ heroNote:"<strong>Pratik kural:</strong> görünüm için PLA, günlük işlevsel parçalar için PETG, dış mekânda ASA, eğilmesi gerekirse TPU, iş ciddileşince naylon ve PC.",
+ selTitle:"Üç adım. Tek net cevap.",
+ selIntro:"Çoğu kişiye bir iş hazır ayarı yeter. Üç soru ve yazıcınız gerisini halleder — başarısız olacak veya yazıcınızın basamayacağı her şey, nedeni açıkça yazılarak elenir.",
+ presetsLabel:"Bir işle başlayın", presetsHint:"Bir işe dokunun ve cevabı okuyun. Aşağıdaki cevapları değiştirince sonuç anında güncellenir.",
+ step:"Adım",
+ q1:"Ne yapıyorsunuz?", q2:"Parça nerede yaşayacak?", q3:"Parça ne yapmalı?",
+ what_model:"Model veya prototip", what_model_s:"önce görünüm ve uyum",
+ what_functional:"İşlevsel bir parça", what_functional_s:"braket, bağlantı, tutucu",
+ what_case:"Kutu veya kapak", what_case_s:"kutu, gövde, kabuk",
+ what_mechanical:"Mekanik bir parça", what_mechanical_s:"dişli, menteşe, geçmeli bağlantı",
+ what_flexible:"Esnek bir şey", what_flexible_s:"tutacak, conta, tampon",
+ where_indoor:"İç mekânda", where_indoor_s:"ev, ofis, atölye",
+ where_outdoor:"Dış mekânda", where_outdoor_s:"güneş, yağmur, don",
+ where_car:"Sıcak bir arabada", where_car_s:"veya motor / ısıtıcı yanında",
+ must_bend:"Eğilmeli", must_bend_s:"kırılmak yerine esnemeli",
+ must_strength:"Güçlü kalmalı", must_strength_s:"yük altında şeklini korumalı",
+ must_heat:"Isıya dayanmalı", must_heat_s:"sıcak günler, sıcak makineler",
+ must_easy:"Kolay ve temiz olmalı", must_easy_s:"en az uğraş, en iyi yüzey",
+ printerTitle:"Yazıcınız", printerHint:"Basamayacağınız bir şeyi asla önermemek için.",
+ hwEnc:"Kabinli mi (enclosure)?", hwNoz:"Nozulunuz kaça çıkıyor?", hwHard:"Sertleştirilmiş nozul var mı?", hwDry:"Filament kurutabiliyor musunuz?",
+ yes:"Evet", no:"Hayır",
+ designFor:"Yaklaşık", designHeat:"°C en kötü duruma göre tasarlanıyor",
+ bestMatch:"Parçanız için en iyi seçim", closest:"En yakın seçenek — uyarıyı okuyun",
+ noFit:"<strong>Yazıcınızda bu işe tam uyan bir malzeme yok.</strong> Bu en yakın seçenek; aşağıdaki elenenler listesi neyin işe yarayacağını ve ne gerektiğini gösterir.",
+ alternatives:"İki iyi alternatif", altWhy:"Bu da olur:", altBlocked:"Bir şeyi değiştirirseniz:",
+ ruledTitle:"Sizin için elenenler — ve neden",
+ allRanked:"Tüm malzemeleri sıralı gör",
+ typical:"Standart tipler için tipik aralıklar — makaranızın veri sayfası geçerlidir.",
+ linkNote:"Cevaplarınız sayfa bağlantısında saklanır; bağlantıyı açan herkes aynı cevabı görür.",
+ copyResult:"Sonucu kopyala", copied:"Kopyalandı ✓",
+ fullProfile:"Tam profil", compareAlt:"İkinciyle karşılaştır",
+ nHdt:"Isı sınırı (HDT)", nNozzle:"Nozul", nBed:"Tabla", nPrice:"Fiyat / kg",
+ enc0:"kabin gerekmez", enc1:"kabin önerilir", enc2:"kabin şart",
+ dry0:"kurutma nadiren gerekir", dry1:"kurutma önerilir", dry2:"kurutma şart",
+ rHeat:"Çok sıcak — yaklaşık {heat} °C'de yumuşar, parçanız ~{need} °C görebilir.",
+ rEnc:"Kabin ister — kabinsiz eğilir ve katmanlar ayrılır.",
+ rNoz:"Nozulunuz {max} °C'ye çıkıyor; bu yaklaşık {req} °C+ ister.",
+ rHard:"Karbon fiber pirinç nozulu aşındırır — sertleştirilmiş nozul gerekir.",
+ rDry:"Basımdan önce kurutulmalı ve siz filament kurutamıyorsunuz.",
+ rRigid:"Çok sert — eğilmek yerine kırılır.",
+ rSoft:"Bu şekli yük altında tutamayacak kadar yumuşak ve esnek.",
+ rUv:"Güneş ışığı dış mekânda kırılganlaştırır ve sarartır.",
+ wHeatClose:"Isı sınırına yakın ({heat} °C) — en sıcak noktalardan uzak tutun.",
+ wDry:"Mümkünse önce kurutun; nemli filament ipliklenir ve zayıflar.",
+ wEnc:"Kabinle daha iyi basılır; kabinsiz biraz eğilme bekleyin.",
+ wWatch:"Dikkat: ",
+ whyHeat:"Sıcaklığınıza rahat dayanır — yaklaşık {heat} °C'ye kadar şeklini korur.",
+ whyUv:"Mükemmel UV ve hava dayanımı — yıllarca dış mekân için yapılmış.",
+ whyUvOk:"Dış mekân için makul hava dayanımı.",
+ whyBend:"Gerçekten esnek — kırılmak yerine eğilir ve tutar.",
+ whyStrong:"Yük altında sert ve tok.",
+ whyEasy:"Yazıcınızda kolay ve iyi basılır.",
+ whyFinish:"Temiz yüzey ve keskin detay.",
+ whyCheap:"Raftaki en ucuz makaralardan biri.",
+ whyPrinter:"Yazıcınızda olduğu haliyle basılır.",
+ matTitle:"Malzemeler", matIntro:"Standart (dolgusuz) tipler için tipik değerler. Markalar farklılık gösterir — özellikle naylon ve PC karışımlarında makaranızın veri sayfasına bakın.",
+ fAll:"Tümü", fEasy:"Açık yazıcıda kolay", fOutdoor:"Dış mekân / UV", fFlexible:"Esnek", fHot:"Isıya dayanıklı", fFunctional:"İşlevsel parçalar",
+ mHeat:"Isı sınırı", mStrength:"Dayanım", mEase:"Kolaylık", mUv:"UV / hava",
+ bestFor:"En uygun", details:"Detaylar", compare:"Karşılaştır", comparing:"✓ Karşılaştırılıyor",
+ close:"Kapat", whyChoose:"Neden seçmeli", settings:"Baskı ayarları", tip:"Atölye ipucu",
+ pHeat:"Isı sınırı (HDT)", pStrength:"Dayanım / darbe", pFlex:"Esneklik", pUv:"UV / hava", pWarp:"Eğilme", pPrice:"Fiyat / kg", pFan:"Parça soğutma fanı", pEnc:"Kabin", pDry:"Kurutma",
+ warp_vlow:"Çok düşük", warp_low:"Düşük", warp_med:"Orta", warp_medhigh:"Orta–yüksek", warp_high:"Yüksek",
+ advBadge:"Gelişmiş",
+ cmpTitle:"Yan yana", cmpIntro:"Kartlardaki <strong>Karşılaştır</strong> düğmesiyle en fazla üç malzeme seçin. Her satırdaki en güçlü değer kalın gösterilir.",
+ cmpPick:"Yukarıdaki kartlardan <strong>Karşılaştır</strong> düğmesiyle en az iki malzeme seçin.",
+ cmpOne:"seçildi — bir veya iki tane daha ekleyin.", cmpFull:"yeni malzeme birincisinin yerini alır.", cmpMore:"bir tane daha ekleyebilirsiniz.",
+ cmpComparing:"Karşılaştırılıyor",
+ cProperty:"ÖZELLİK", cBest:"En uygun",
+ setTitle:"Baskı ayarları özet tablosu", setIntro:"0,4 mm nozul için makul başlangıç noktaları. Buradan ayarlayın: katmanlar ayrılıyorsa daha sıcak ve yavaş; iplikleniyor veya sarkıyorsa daha soğuk ve daha fazla fan.",
+ sMaterial:"Malzeme", sFirst:"Önce doğru yapılacak şey",
+ safetyTitle:"Basmadan önce",
+ safety1:"<strong>ABS, ASA ve PC'de havalandırın.</strong> Basım sırasında stiren ve başka dumanlar çıkarırlar — emişli bir kabin veya en azından bütün gün oturduğunuz yerden uzak, iyi havalanan bir oda.",
+ safety2:"<strong>Naylon, PC ve PETG'yi kurutun.</strong> Nemli filament çıtırtı yapar, ipliklenir ve katman dayanımını kaybeder. Naylon bir günde baskıyı bozacak kadar nem emebilir; kuru kutuda tutun ve oradan basın.",
+ safety3:"<strong>Isı sayıları erime noktası değil, “hafif yük altında şeklini korur” demektir.</strong> Park halindeki arabadaki veya motor yanındaki PLA erimeden çok önce yumuşar ve sürünür. Şüphedeyseniz bir malzeme sınıfı yukarı çıkın.",
+ safety4:"<strong>Gıda teması:</strong> FDM katman çizgileri bakteri barındırır ve çoğu filament basıldığı haliyle gıdaya uygun sertifikalı değildir. Gıdayla tekrarlı temas için gıdaya uygun kaplama veya başka bir süreç kullanın.",
+ buyTitle:"Sadece birkaç makara alacaksanız", buyIntro:"Hepsine ihtiyacınız yok. Bu üç raf, çoğu kişinin gerçekten ihtiyaç duyduğu sırayla neredeyse her şeyi kapsar.",
+ buy1k:"Raf 1 · Buradan başlayın", buy1t:"Günlük raf", buy1s:"PLA + PETG", buy1p:"Prototipler, modeller ve yüzey kalitesinin önemli olduğu her şey için PLA. Parçanın bir işi olduğu anda PETG: braketler, klipsler, kutular, ısınan, ıslanan veya darbe alan her şey. İkisi de açık yazıcıda mutlu basılır.",
+ buy2k:"Raf 2 · Dış mekân için ekleyin", buy2t:"Hava koşullarına dayanıklı raf", buy2s:"+ ASA + TPU", buy2p:"ASA, dışarıda yaşayan her şeyde ABS'nin yerini alır — UV ve yağmur onu tebeşirleştirmez veya çatlatmaz. TPU ayaklar, contalar, tutacaklar, telefon kılıfları ve kırılmak yerine esnemesi gereken her şeyi kapsar. Kabin ASA'yı çok kolaylaştırır.",
+ buy3k:"Raf 3 · Mühendislik", buy3t:"Ciddi raf", buy3s:"+ Naylon (PA) + PC", buy3p:"Dişliler, menteşeler ve tekrarlı darbe alan parçalar için naylon; ısı ve sertlik için PC. İkisi de kuru kutu, kabin ve gerçekten 280–300 °C'ye çıkan bir hotend ister.",
+ footNote:"Standart tipler için tipik değerler — makaranızın veri sayfası geçerlidir.",
+ footCredit:'<a href="https://www.bircans.com/guven">Guven Bircan</a> tarafından yapıldı · makine mühendisliği, üretim ve pratik 3D baskı',
+ preset_outdoor:"Dış mekân braketi", preset_phone:"Telefon kılıfı", preset_car:"Araba parçası",
+ preset_proto:"İç mekân prototipi", preset_grip:"Tutacak / conta", preset_gear:"Dişli / menteşe"
+},
+nl:{
+ adv:"Geavanceerde materialen", heroEyebrow:"3D-printen · Materialen",
+ heroTitle:'Welk filament moet je <span class="hl">echt</span> printen?',
+ heroLede:"Kies een klus, of beantwoord drie eenvoudige vragen. We controleren het antwoord tegen je printer, zodat je nooit iets aanbevolen krijgt dat je niet kunt printen.",
+ cta1:"Vind mijn filament", cta2:"Materialen vergelijken", cta3:"Instellingen-spiekbrief",
+ heroNote:"<strong>Vuistregel:</strong> PLA voor het uiterlijk, PETG voor alledaagse functionele delen, ASA buiten, TPU als het moet buigen, nylon en PC als het serieus wordt.",
+ selTitle:"Drie stappen. Eén duidelijk antwoord.",
+ selIntro:"De meeste mensen hebben alleen een klus-preset nodig. De drie vragen en je printer doen de rest — alles wat zou falen, of dat je printer niet kan printen, valt af met de reden in gewone woorden.",
+ presetsLabel:"Start vanuit een klus", presetsHint:"Tik een klus aan en lees het antwoord. Verander een antwoord hieronder en het werkt direct bij.",
+ step:"Stap",
+ q1:"Wat maak je?", q2:"Waar gaat het leven?", q3:"Wat moet het doen?",
+ what_model:"Een model of prototype", what_model_s:"uiterlijk en pasvorm eerst",
+ what_functional:"Een functioneel deel", what_functional_s:"beugel, steun, houder",
+ what_case:"Een behuizing of kap", what_case_s:"doos, behuizing, schaal",
+ what_mechanical:"Een mechanisch deel", what_mechanical_s:"tandwiel, scharnier, klikverbinding",
+ what_flexible:"Iets flexibels", what_flexible_s:"greep, pakking, bumper",
+ where_indoor:"Binnen", where_indoor_s:"huis, kantoor, werkplaats",
+ where_outdoor:"Buiten", where_outdoor_s:"zon, regen, vorst",
+ where_car:"In een hete auto", where_car_s:"of bij een motor / verwarming",
+ must_bend:"Buigen", must_bend_s:"flexen in plaats van breken",
+ must_strength:"Sterk blijven", must_strength_s:"vorm houden onder belasting",
+ must_heat:"Hitte overleven", must_heat_s:"hete dagen, warme machines",
+ must_easy:"Makkelijk & netjes zijn", must_easy_s:"minste gedoe, beste afwerking",
+ printerTitle:"Je printer", printerHint:"Zodat we nooit iets aanbevelen dat je niet kunt printen.",
+ hwEnc:"Heb je een behuizing?", hwNoz:"Wat haalt je nozzle?", hwHard:"Geharde nozzle?", hwDry:"Kun je filament drogen?",
+ yes:"Ja", no:"Nee",
+ designFor:"Ontwerpen voor ongeveer", designHeat:"°C in het slechtste geval",
+ bestMatch:"Beste keuze voor je deel", closest:"Dichtstbijzijnde optie — lees de waarschuwing",
+ noFit:"<strong>Niets past volledig</strong> bij deze klus op je printer. Dit is de dichtstbijzijnde optie; de afgevallen lijst hieronder toont wat wel werkt en wat het nodig heeft.",
+ alternatives:"Twee goede alternatieven", altWhy:"Werkt ook:", altBlocked:"Als je één ding verandert:",
+ ruledTitle:"Afgevallen voor jou — en waarom",
+ allRanked:"Zie alle materialen gerangschikt",
+ typical:"Typische bereiken voor standaardsoorten — het datablad van je spoel wint.",
+ linkNote:"Je antwoorden staan in de paginalink, dus wie hem opent ziet ditzelfde antwoord.",
+ copyResult:"Resultaat kopiëren", copied:"Gekopieerd ✓",
+ fullProfile:"Volledig profiel", compareAlt:"Vergelijk met nummer twee",
+ nHdt:"Hittelimiet (HDT)", nNozzle:"Nozzle", nBed:"Bed", nPrice:"Prijs / kg",
+ enc0:"geen behuizing nodig", enc1:"behuizing aanbevolen", enc2:"behuizing verplicht",
+ dry0:"drogen zelden nodig", dry1:"drogen aanbevolen", dry2:"drogen verplicht",
+ rHeat:"Te heet — het wordt zacht rond {heat} °C en je deel kan ~{need} °C zien.",
+ rEnc:"Heeft een behuizing nodig — zonder trekt het krom en splijten de lagen.",
+ rNoz:"Je nozzle haalt {max} °C; dit vraagt ongeveer {req} °C+.",
+ rHard:"Koolstofvezel slijt een messing nozzle — geharde nozzle nodig.",
+ rDry:"Moet voor het printen gedroogd worden, en je kunt geen filament drogen.",
+ rRigid:"Te stijf — het zou breken in plaats van buigen.",
+ rSoft:"Te zacht en flexibel om deze vorm onder belasting te houden.",
+ rUv:"Zonlicht maakt het buiten bros en geel.",
+ wHeatClose:"Dicht bij de hittelimiet ({heat} °C) — houd het weg van de heetste plekken.",
+ wDry:"Droog het eerst als je kunt; vochtig filament trekt draden en verzwakt.",
+ wEnc:"Print beter met een behuizing; verwacht wat kromtrek zonder.",
+ wWatch:"Let op: ",
+ whyHeat:"Comfortabel bij jouw temperatuur — houdt vorm tot ongeveer {heat} °C.",
+ whyUv:"Uitstekende UV- en weerbestendigheid — gebouwd voor jaren buiten.",
+ whyUvOk:"Redelijke weerbestendigheid voor buitengebruik.",
+ whyBend:"Echt flexibel — buigt en grijpt in plaats van te breken.",
+ whyStrong:"Stijf en taai onder belasting.",
+ whyEasy:"Makkelijk goed te printen op je printer.",
+ whyFinish:"Nette afwerking en scherp detail.",
+ whyCheap:"Een van de goedkoopste spoelen op de plank.",
+ whyPrinter:"Print op je printer zoals hij is.",
+ matTitle:"De materialen", matIntro:"Typische waarden voor standaard (ongevulde) soorten. Merken verschillen — check altijd het datablad van je spoel, zeker bij nylon- en PC-blends.",
+ fAll:"Alle", fEasy:"Makkelijk op een open printer", fOutdoor:"Buiten / UV", fFlexible:"Flexibel", fHot:"Hittebestendig", fFunctional:"Functionele delen",
+ mHeat:"Hittelimiet", mStrength:"Sterkte", mEase:"Gemak", mUv:"UV / weer",
+ bestFor:"Beste voor", details:"Details", compare:"Vergelijk", comparing:"✓ Vergelijken",
+ close:"Sluiten", whyChoose:"Waarom dit kiezen", settings:"Printinstellingen", tip:"Werkplaatstip",
+ pHeat:"Hittelimiet (HDT)", pStrength:"Sterkte / impact", pFlex:"Flexibiliteit", pUv:"UV / weer", pWarp:"Kromtrek", pPrice:"Prijs / kg", pFan:"Deelkoeling-ventilator", pEnc:"Behuizing", pDry:"Drogen",
+ warp_vlow:"Zeer laag", warp_low:"Laag", warp_med:"Gemiddeld", warp_medhigh:"Gemiddeld–hoog", warp_high:"Hoog",
+ advBadge:"Geavanceerd",
+ cmpTitle:"Naast elkaar", cmpIntro:"Kies tot drie materialen met de <strong>Vergelijk</strong>-knop op hun kaarten. De sterkste waarde in elke rij staat vet.",
+ cmpPick:"Kies minstens twee materialen met de <strong>Vergelijk</strong>-knop op de kaarten hierboven.",
+ cmpOne:"geselecteerd — voeg er een of twee toe.", cmpFull:"een extra materiaal vervangt het eerste.", cmpMore:"je kunt er nog een toevoegen.",
+ cmpComparing:"Vergelijken",
+ cProperty:"EIGENSCHAP", cBest:"Beste voor",
+ setTitle:"Printinstellingen-spiekbrief", setIntro:"Verstandige startpunten voor een 0,4 mm nozzle. Stel van hieruit af: splijten lagen, ga heter en langzamer; trekt het draden of zakt het, ga koeler en meer ventilator.",
+ sMaterial:"Materiaal", sFirst:"Eerste dat goed moet",
+ safetyTitle:"Voor je print",
+ safety1:"<strong>Ventileer ABS, ASA en PC.</strong> Ze geven styreen en andere dampen af tijdens het printen — een behuizing met afzuiging, of minstens een goed geventileerde kamer weg van waar je de hele dag zit.",
+ safety2:"<strong>Droog nylon, PC en PETG.</strong> Vochtig filament knettert, trekt draden en verliest laagsterkte. Nylon kan in een dag genoeg vocht opnemen om een print te ruïneren; bewaar het in een droogbox en print eruit.",
+ safety3:"<strong>Hittecijfers zijn “houdt vorm onder lichte belasting”,</strong> geen smeltpunten. Een PLA-deel in een geparkeerde auto of bij een motor wordt zacht en kruipt lang voor het smelt. Bij twijfel, ga een materiaalklasse hoger.",
+ safety4:"<strong>Voedselcontact:</strong> FDM-laaglijnen herbergen bacteriën en de meeste filamenten zijn als geprint niet voedselveilig gecertificeerd. Gebruik een voedselveilige coating of een ander proces voor alles dat herhaald voedsel raakt.",
+ buyTitle:"Als je maar een paar spoelen koopt", buyIntro:"Je hebt ze niet allemaal nodig. Deze drie planken dekken bijna alles, in de volgorde waarin de meeste mensen ze echt nodig hebben.",
+ buy1k:"Plank 1 · Start hier", buy1t:"De alledaagse plank", buy1s:"PLA + PETG", buy1p:"PLA voor prototypes, modellen en alles waar afwerking telt. PETG zodra het deel een taak heeft: beugels, clips, behuizingen, alles dat warm, nat of gestoten wordt. Beide printen gelukkig op een open printer.",
+ buy2k:"Plank 2 · Voeg toe voor buiten", buy2t:"De weerbestendige plank", buy2s:"+ ASA + TPU", buy2p:"ASA vervangt ABS voor alles dat buiten leeft — UV en regen krijten of barsten het niet. TPU dekt voetjes, pakkingen, grepen, telefoonhoesjes en alles dat moet flexen in plaats van breken. Een behuizing maakt ASA veel makkelijker.",
+ buy3k:"Plank 3 · Techniek", buy3t:"De serieuze plank", buy3s:"+ Nylon (PA) + PC", buy3p:"Nylon voor tandwielen, scharnieren en delen met herhaalde impact; PC voor hitte en stijfheid. Beide vragen een droogbox, een behuizing en een hotend die eerlijk 280–300 °C haalt.",
+ footNote:"Typische waarden voor standaardsoorten — het datablad van je spoel wint.",
+ footCredit:'Gebouwd door <a href="https://www.bircans.com/guven">Guven Bircan</a> · werktuigbouwkunde, productie &amp; praktisch 3D-printen',
+ preset_outdoor:"Buitenbeugel", preset_phone:"Telefoonhoesje", preset_car:"Auto-onderdeel",
+ preset_proto:"Binnenprototype", preset_grip:"Greep / pakking", preset_gear:"Tandwiel / scharnier"
+}};
 
+/* ===================== state ===================== */
 var PRESETS = [
-  { label:"Indoor prototype", state:{place:"indoor", heat:40, flex:"rigid", printer:"open", priority:"ease"} },
-  { label:"Functional bracket", state:{place:"indoor", heat:60, flex:"slight", printer:"enclosed", priority:"strength"} },
-  { label:"Outdoor part", state:{place:"outdoor", heat:60, flex:"rigid", printer:"enclosed", priority:"strength"} },
-  { label:"Car interior", state:{place:"car", heat:85, flex:"rigid", printer:"enclosed", priority:"strength"} },
-  { label:"Flexible grip / gasket", state:{place:"indoor", heat:40, flex:"flexible", printer:"open", priority:"ease"} },
-  { label:"Hot & strong", state:{place:"indoor", heat:115, flex:"rigid", printer:"pro", priority:"strength"} }
+  {key:"outdoor", what:"functional", where:"outdoor", must:"strength"},
+  {key:"phone",   what:"case",       where:"indoor",  must:"bend"},
+  {key:"car",     what:"functional", where:"car",     must:"heat"},
+  {key:"proto",   what:"model",      where:"indoor",  must:"easy"},
+  {key:"grip",    what:"flexible",   where:"indoor",  must:"bend"},
+  {key:"gear",    what:"mechanical", where:"indoor",  must:"strength"}
+];
+var state = {
+  lang:"en", adv:false, preset:"outdoor",
+  what:"functional", where:"outdoor", must:"strength",
+  enc:false, noz:260, hard:false, dry:false
+};
+var activeFilter = "all";
+var compareIds = ["pla","petg","asa"];
+var detailId = null;
+
+function t(k){ return (STR[state.lang] && STR[state.lang][k]) || STR.en[k] || k; }
+function fill(s, o){ return s.replace(/\{(\w+)\}/g, function(_, k){ return o[k]; }); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function visibleMaterials(){ return MATERIALS.filter(function(m){ return state.adv || !m.adv; }); }
+
+/* worst-case temperature the part must survive */
+function heatNeed(){
+  var base = state.where === "car" ? 80 : state.where === "outdoor" ? 60 : 40;
+  if (state.must === "heat") base = Math.max(base, 85);
+  return base;
+}
+
+/* ===================== scoring + hard rules ===================== */
+function evaluate(m){
+  var need = heatNeed(), ruled = [], warn = [], why = [], score = 50;
+  var bendJob = state.must === "bend" || state.what === "flexible";
+
+  /* hard limits — ruled out, not just ranked lower */
+  if (need > m.heat + 5) ruled.push(fill(t("rHeat"), {heat:m.heat, need:need}));
+  if (!state.enc && (m.enc === 2 || m.id === "asa" || m.id === "abs")) ruled.push(t("rEnc"));
+  if (state.noz < m.req) ruled.push(fill(t("rNoz"), {max:state.noz, req:m.req}));
+  if (m.hard && !state.hard) ruled.push(t("rHard"));
+  if (m.dry === 2 && !state.dry) ruled.push(t("rDry"));
+  if (bendJob && m.flex < 3) ruled.push(t("rRigid"));
+  if (!bendJob && m.id === "tpu" && (state.must === "strength" || state.what === "functional" || state.what === "mechanical")) ruled.push(t("rSoft"));
+  if (state.where === "outdoor" && m.uv <= 1) ruled.push(t("rUv"));
+
+  /* warnings */
+  if (!ruled.length && need > m.heat - 12) warn.push(fill(t("wHeatClose"), {heat:m.heat}));
+  if (m.dry === 1 && !state.dry) warn.push(t("wDry"));
+  if (!state.enc && m.enc === 1 && m.id !== "asa" && m.id !== "abs") warn.push(t("wEnc"));
+
+  /* score */
+  score += Math.min(18, Math.max(-6, (m.heat - need) / 3));
+  if (state.where === "outdoor") score += (m.uv - 3) * 7;
+  if (state.where === "car" && m.heat >= 90) score += 8;
+  if (bendJob) score += (m.flex - 2) * 10;
+  if (state.must === "strength") score += (m.str - 3) * 6 + (m.imp - 3) * 3;
+  if (state.must === "heat") score += Math.min(16, (m.heat - 60) / 4);
+  if (state.must === "easy") score += (m.ease - 3) * 6 + (m.fin - 3) * 4;
+  if (state.what === "model") score += (m.fin - 3) * 6 + (m.ease - 3) * 4;
+  if (state.what === "mechanical") score += (m.imp - 3) * 6 + (m.str - 3) * 4;
+  if (state.what === "case") score += (m.imp - 3) * 3 + (m.ease - 3) * 3;
+  if (state.what === "functional") score += (m.str - 3) * 4 + (m.imp - 3) * 3;
+  score += (m.ease - 3) * 2 + (2 - m.cost) * 2;
+  if (m.enc === 0) score += 4;
+  if (state.enc && m.enc >= 1) score += 4;
+  score = Math.max(5, Math.min(98, Math.round(score)));
+
+  /* plain-language reasons */
+  if (m.heat >= need + 15) why.push(fill(t("whyHeat"), {heat:m.heat}));
+  if (state.where === "outdoor" && m.uv >= 5) why.push(t("whyUv"));
+  else if (state.where === "outdoor" && m.uv >= 3) why.push(t("whyUvOk"));
+  if (bendJob && m.flex >= 4) why.push(t("whyBend"));
+  if ((state.must === "strength" || state.what === "mechanical" || state.what === "functional") && m.str >= 4 && m.imp >= 3) why.push(t("whyStrong"));
+  if (m.ease >= 4) why.push(t("whyEasy"));
+  if ((state.must === "easy" || state.what === "model") && m.fin >= 5) why.push(t("whyFinish"));
+  if (m.cost <= 1) why.push(t("whyCheap"));
+  if (!ruled.length) why.push(t("whyPrinter"));
+
+  return {m:m, score:score, ruled:ruled, warn:warn, why:why.slice(0,3)};
+}
+function ranked(){
+  var all = visibleMaterials().map(evaluate);
+  var ok = all.filter(function(r){ return !r.ruled.length; }).sort(function(a,b){ return b.score - a.score; });
+  var out = all.filter(function(r){ return r.ruled.length; }).sort(function(a,b){ return b.score - a.score; });
+  return {ok:ok, out:out, all:ok.concat(out)};
+}
+
+/* ===================== shareable state in the link ===================== */
+function syncHash(){
+  var p = ["lang="+state.lang, "what="+state.what, "where="+state.where, "must="+state.must,
+           "enc="+(state.enc?1:0), "noz="+state.noz, "hard="+(state.hard?1:0),
+           "dry="+(state.dry?1:0), "adv="+(state.adv?1:0)];
+  if (state.preset) p.push("preset="+state.preset);
+  try { history.replaceState(null, "", "#" + p.join("&")); } catch(e){}
+}
+function loadHash(){
+  var h = "";
+  try { h = location.hash.replace(/^#/, ""); } catch(e){}
+  if (!h) return;
+  var q = {};
+  h.split("&").forEach(function(pair){
+    var i = pair.indexOf("=");
+    if (i > 0) q[pair.slice(0,i)] = decodeURIComponent(pair.slice(i+1));
+  });
+  if (["en","tr","nl"].indexOf(q.lang) !== -1) state.lang = q.lang;
+  if (["model","functional","case","mechanical","flexible"].indexOf(q.what) !== -1) state.what = q.what;
+  if (["indoor","outdoor","car"].indexOf(q.where) !== -1) state.where = q.where;
+  if (["bend","strength","heat","easy"].indexOf(q.must) !== -1) state.must = q.must;
+  if (q.enc !== undefined) state.enc = q.enc === "1";
+  if ([240,260,280,300].indexOf(parseInt(q.noz,10)) !== -1) state.noz = parseInt(q.noz,10);
+  if (q.hard !== undefined) state.hard = q.hard === "1";
+  if (q.dry !== undefined) state.dry = q.dry === "1";
+  if (q.adv !== undefined) state.adv = q.adv === "1";
+  state.preset = null;
+  PRESETS.forEach(function(p){
+    if (p.what === state.what && p.where === state.where && p.must === state.must) state.preset = p.key;
+  });
+}
+
+/* ===================== rendering ===================== */
+function setText(id, html){ document.getElementById(id).innerHTML = html; }
+
+function renderStatic(){
+  document.documentElement.lang = state.lang;
+  Array.prototype.forEach.call(document.querySelectorAll("#lang-seg button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false");
+  });
+  var advBtn = document.getElementById("adv-toggle");
+  advBtn.setAttribute("aria-pressed", state.adv ? "true" : "false");
+  setText("adv-label", esc(t("adv")));
+  setText("hero-eyebrow", esc(t("heroEyebrow")));
+  setText("hero-title", t("heroTitle"));
+  setText("hero-lede", esc(t("heroLede")));
+  setText("hero-cta1", esc(t("cta1"))); setText("hero-cta2", esc(t("cta2"))); setText("hero-cta3", esc(t("cta3")));
+  setText("hero-note", t("heroNote"));
+  setText("sel-title", esc(t("selTitle"))); setText("sel-intro", esc(t("selIntro")));
+  setText("presets-label", esc(t("presetsLabel"))); setText("presets-hint", esc(t("presetsHint")));
+  setText("mat-title", esc(t("matTitle"))); setText("mat-intro", esc(t("matIntro")));
+  setText("cmp-title", esc(t("cmpTitle"))); setText("cmp-intro", t("cmpIntro"));
+  setText("set-title", esc(t("setTitle"))); setText("set-intro", esc(t("setIntro")));
+  setText("buy-title", esc(t("buyTitle"))); setText("buy-intro", esc(t("buyIntro")));
+  setText("foot-note", esc(t("footNote"))); setText("foot-credit", t("footCredit"));
+  document.getElementById("safety").innerHTML =
+    "<h3>" + esc(t("safetyTitle")) + "</h3><p>" + t("safety1") + "</p><p>" + t("safety2") +
+    "</p><p>" + t("safety3") + "</p><p>" + t("safety4") + "</p>";
+  var buy = "";
+  [1,2,3].forEach(function(i){
+    buy += '<article class="buy"><span class="buy-kicker">' + esc(t("buy"+i+"k")) + "</span><h3>" +
+      esc(t("buy"+i+"t")) + '</h3><p class="spools">' + esc(t("buy"+i+"s")) + "</p><p>" + esc(t("buy"+i+"p")) + "</p></article>";
+  });
+  document.getElementById("buy-grid").innerHTML = buy;
+}
+
+var QUESTIONS = [
+  {key:"what", title:"q1", options:["model","functional","case","mechanical","flexible"], prefix:"what_"},
+  {key:"where", title:"q2", options:["indoor","outdoor","car"], prefix:"where_"},
+  {key:"must", title:"q3", options:["bend","strength","heat","easy"], prefix:"must_"}
 ];
 
-var state = { place:"indoor", heat:40, flex:"rigid", printer:"open", priority:"ease" };
-var activePreset = 0;
-
-function scoreMaterial(m, s){
-  var score = 50, good = [], warn = [], flag = null;
-
-  /* heat — a hard limit */
-  if (m.heatC >= s.heat + 10){ score += 16; good.push("Comfortable at your temperature — keeps its shape to about " + m.heatC + " °C."); }
-  else if (m.heatC >= s.heat){ score += 9; good.push("Handles your temperature, with a small safety margin (" + m.heatC + " °C limit)."); }
-  else if (m.heatC >= s.heat - 15){ score -= 18; warn.push("Close to its heat limit (" + m.heatC + " °C) — expect softening or creep under load."); }
-  else { score -= 38; flag = "Too hot — softens around " + m.heatC + " °C"; }
-
-  /* place / UV */
-  if (s.place === "outdoor"){
-    score += (m.uv - 3) * 8;
-    if (m.uv >= 5) good.push("Excellent UV and weather resistance — built for years outdoors.");
-    else if (m.uv >= 3) good.push("Reasonable weather resistance for outdoor use.");
-    else warn.push("Sunlight will degrade it over time — shade it or pick a UV-stable material.");
-    if (m.id === "abs") flag = flag || "UV makes ABS brittle outdoors — use ASA";
-  } else if (s.place === "car"){
-    if (m.heatC >= 90) good.push("Survives hot-car temperatures that warp PLA and PETG.");
-  } else {
-    if (m.id === "pla") good.push("Indoors is exactly where PLA shines.");
-  }
-
-  /* flexibility */
-  if (s.flex === "flexible"){
-    if (m.flex >= 5){ score += 34; good.push("Rubber-like flexibility — the only true elastomer here."); }
-    else if (m.flex >= 3){ score -= 12; warn.push("Bends a little, but it is not a rubber substitute."); }
-    else { score -= 32; flag = flag || "Too rigid for a flexible part"; }
-  } else if (s.flex === "slight"){
-    score += (m.impact - 3) * 5;
-    if (m.impact >= 4) good.push("Tough enough for snap-fits and knocks — bends before it breaks.");
-    if (m.id === "tpu"){ score -= 14; warn.push("Probably too soft to hold a clip or bracket shape."); }
-    if (m.id === "pla") warn.push("Brittle — snap-fits in PLA tend to crack after a few cycles.");
-  } else { /* rigid */
-    if (m.id === "tpu"){ score -= 30; flag = flag || "Too flexible for a rigid part"; }
-    else if (m.strength >= 4) good.push("Stiff and strong under load.");
-  }
-
-  /* printer capability */
-  if (s.printer === "open"){
-    if (m.enclosureNeed === 0){ score += 10; good.push("Prints well on your open printer."); }
-    else if (m.enclosureNeed === 1){ score -= 14; warn.push("Wants an enclosure — expect warping and weaker layers without one."); }
-    else { score -= 30; flag = flag || "Needs an enclosure and a 300 °C hotend"; }
-  } else if (s.printer === "enclosed"){
-    if (m.enclosureNeed === 1){ score += 9; good.push("Your enclosure is exactly what this material wants."); }
-    else if (m.enclosureNeed === 2){ score -= 8; warn.push("Possible in an enclosure, but check your hotend honestly reaches 290 °C+."); }
-    else score += 4;
-    if (m.id === "pla") warn.push("Open the door for PLA — a hot chamber causes heat-creep clogs.");
-  } else { /* pro */
-    if (m.enclosureNeed >= 1){ score += 12; good.push("Your enclosed, dry setup unlocks this material properly."); }
-    else score += 3;
-  }
-
-  /* priority */
-  if (s.priority === "ease"){
-    score += (m.ease - 3) * 6;
-    if (m.ease >= 5) good.push("The easiest material here to print successfully.");
-    if (m.ease <= 2) warn.push("Demanding to print — budget time for tuning and failures.");
-  } else if (s.priority === "strength"){
-    score += (m.strength - 3) * 6 + (m.impact - 3) * 3;
-    if (m.strength >= 5) good.push("Among the strongest options in this list.");
-  } else if (s.priority === "cost"){
-    score += (3 - m.cost) * 7;
-    if (m.cost <= 1) good.push("Cheapest spool on the shelf.");
-    if (m.cost >= 4) warn.push("Premium-priced filament — hard to justify for simple parts.");
-  } else if (s.priority === "finish"){
-    score += (m.finish - 3) * 6;
-    if (m.finish >= 5) good.push("Cleanest surface finish and sharpest detail.");
-  }
-
-  score = Math.max(6, Math.min(98, Math.round(score)));
-  return { m:m, score:score, good:good.slice(0,3), warn:warn.slice(0,2), flag:flag };
-}
-
-function ranked(){
-  return MATERIALS.map(function(m){ return scoreMaterial(m, state); })
-    .sort(function(a,b){ return b.score - a.score; });
-}
-
-/* ============================================================
-   Rendering — selector
-   ============================================================ */
-var presetsEl = document.getElementById("presets");
-PRESETS.forEach(function(p, i){
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "preset"; b.textContent = p.label;
-  b.setAttribute("aria-pressed", i === activePreset ? "true" : "false");
-  b.addEventListener("click", function(){
-    state = Object.assign({}, p.state); activePreset = i;
-    renderControls(); renderResults();
-  });
-  presetsEl.appendChild(b);
-});
-
-var questionsEl = document.getElementById("questions");
 function renderControls(){
-  Array.prototype.forEach.call(presetsEl.children, function(b, i){
-    b.setAttribute("aria-pressed", i === activePreset ? "true" : "false");
+  var presetsEl = document.getElementById("presets");
+  presetsEl.innerHTML = "";
+  PRESETS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "preset"; b.textContent = t("preset_" + p.key);
+    b.setAttribute("aria-pressed", state.preset === p.key ? "true" : "false");
+    b.addEventListener("click", function(){
+      state.what = p.what; state.where = p.where; state.must = p.must; state.preset = p.key;
+      update();
+    });
+    presetsEl.appendChild(b);
   });
-  questionsEl.innerHTML = "";
+
+  var qEl = document.getElementById("questions");
+  qEl.innerHTML = "";
   QUESTIONS.forEach(function(q, qi){
     var wrap = document.createElement("div"); wrap.className = "question";
     var head = document.createElement("div"); head.className = "q-head";
-    head.innerHTML = '<span class="q-num">0' + (qi+1) + '</span><span class="q-title"></span>';
-    head.querySelector(".q-title").textContent = q.title;
-    var hint = document.createElement("p"); hint.className = "q-hint"; hint.textContent = q.hint;
+    head.innerHTML = '<span class="q-num">' + esc(t("step")) + " " + (qi+1) + '</span><span class="q-title"></span>';
+    head.querySelector(".q-title").textContent = t(q.title);
     var pills = document.createElement("div"); pills.className = "pills";
-    pills.setAttribute("role","group"); pills.setAttribute("aria-label", q.title);
-    q.options.forEach(function(opt){
+    pills.setAttribute("role","group"); pills.setAttribute("aria-label", t(q.title));
+    q.options.forEach(function(v){
       var b = document.createElement("button");
       b.type = "button"; b.className = "pill";
-      b.setAttribute("aria-pressed", state[q.key] === opt.v ? "true" : "false");
-      b.innerHTML = "";
-      b.appendChild(document.createTextNode(opt.label));
-      if (opt.sub){ var sm = document.createElement("small"); sm.textContent = opt.sub; b.appendChild(sm); }
+      b.setAttribute("aria-pressed", state[q.key] === v ? "true" : "false");
+      b.appendChild(document.createTextNode(t(q.prefix + v)));
+      var sm = document.createElement("small"); sm.textContent = t(q.prefix + v + "_s"); b.appendChild(sm);
       b.addEventListener("click", function(){
-        state[q.key] = opt.v; activePreset = -1;
-        renderControls(); renderResults();
+        state[q.key] = v; state.preset = null;
+        PRESETS.forEach(function(p){
+          if (p.what === state.what && p.where === state.where && p.must === state.must) state.preset = p.key;
+        });
+        update();
       });
       pills.appendChild(b);
     });
-    wrap.appendChild(head); wrap.appendChild(hint); wrap.appendChild(pills);
-    questionsEl.appendChild(wrap);
+    wrap.appendChild(head); wrap.appendChild(pills);
+    qEl.appendChild(wrap);
   });
+
+  /* your printer */
+  var pb = document.getElementById("printer-box");
+  pb.innerHTML = "<h3>" + esc(t("printerTitle")) + '</h3><p class="pb-hint">' + esc(t("printerHint")) + "</p>";
+  function hwRow(labelKey, options, current, onPick){
+    var row = document.createElement("div"); row.className = "hw-row";
+    var lab = document.createElement("span"); lab.className = "hw-label"; lab.textContent = t(labelKey);
+    var pills = document.createElement("div"); pills.className = "hw-pills";
+    pills.setAttribute("role","group"); pills.setAttribute("aria-label", t(labelKey));
+    options.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "hw-pill"; b.textContent = o.label;
+      b.setAttribute("aria-pressed", current === o.v ? "true" : "false");
+      b.addEventListener("click", function(){ onPick(o.v); update(); });
+      pills.appendChild(b);
+    });
+    row.appendChild(lab); row.appendChild(pills);
+    pb.appendChild(row);
+  }
+  var yn = [{v:true,label:t("yes")},{v:false,label:t("no")}];
+  hwRow("hwEnc", yn, state.enc, function(v){ state.enc = v; });
+  hwRow("hwNoz", [240,260,280,300].map(function(n){ return {v:n, label:n + " °C" + (n===300?"+":"")}; }),
+        state.noz, function(v){ state.noz = v; });
+  hwRow("hwHard", yn, state.hard, function(v){ state.hard = v; });
+  hwRow("hwDry", yn, state.dry, function(v){ state.dry = v; });
+}
+
+function numbersHtml(m){
+  return '<div class="numbers">' +
+    '<div class="num"><span class="n-label">' + esc(t("nHdt")) + '</span><span class="n-val">~' + m.heat + " °C</span></div>" +
+    '<div class="num"><span class="n-label">' + esc(t("nNozzle")) + '</span><span class="n-val">' + m.nozzle + "</span></div>" +
+    '<div class="num"><span class="n-label">' + esc(t("nBed")) + '</span><span class="n-val">' + m.bed + "</span></div>" +
+    '<div class="num"><span class="n-label">' + esc(t("nPrice")) + '</span><span class="n-val">' + m.price + "</span></div></div>" +
+    '<div class="pick-settings"><span class="setting-chip">' + esc(t("enc"+m.enc)) + '</span>' +
+    '<span class="setting-chip">' + esc(t("dry"+m.dry)) + "</span></div>";
 }
 
 function renderResults(){
-  var list = ranked();
-  var top = list[0], m = top.m;
+  var r = ranked();
+  var box = document.getElementById("results");
+  var byBlockers = r.out.slice().sort(function(a,b){
+    return (a.ruled.length - b.ruled.length) || (b.score - a.score);
+  });
+  var top = r.ok[0] || byBlockers[0];
+  var alts = r.ok.slice(1, 3).map(function(a){ return {r:a, blocked:false}; });
+  byBlockers.forEach(function(o){
+    if (alts.length < 2 && o !== top) alts.push({r:o, blocked:true});
+  });
+  var m = top.m, txt = m.txt[state.lang];
+  var html = "";
 
-  var pick = document.getElementById("top-pick");
-  pick.style.setProperty("--pick", m.color);
-  var why = top.good.map(function(g){ return "<li>" + g + "</li>"; }).join("")
-          + top.warn.map(function(w){ return '<li class="warn">' + w + "</li>"; }).join("");
-  pick.innerHTML =
-    '<span class="pick-kicker">Best match for your part</span>' +
-    '<div class="pick-name">' + m.name + '</div>' +
-    '<div class="pick-full">' + m.full + ' — ' + m.tagline + '</div>' +
-    '<div class="pick-score"><span class="score-num">' + top.score + '%</span>' +
-      '<div class="score-bar"><div class="score-fill" style="width:' + top.score + '%"></div></div></div>' +
-    '<ul class="pick-why">' + why + '</ul>' +
-    '<div class="pick-settings">' +
-      '<span class="setting-chip">Nozzle ' + m.nozzle + '</span>' +
-      '<span class="setting-chip">Bed ' + m.bed + '</span>' +
-      '<span class="setting-chip">Enclosure: ' + m.enclosure.toLowerCase() + '</span>' +
-      '<span class="setting-chip">Drying: ' + m.drying.toLowerCase() + '</span>' +
-    '</div>' +
+  html += '<p class="design-line">' + esc(t("designFor")) + " <strong>~" + heatNeed() + " " + esc(t("designHeat")) + "</strong></p>";
+  if (!r.ok.length) html += '<div class="no-fit">' + t("noFit") + "</div>";
+
+  var why = top.why.map(function(w){ return "<li>" + esc(w) + "</li>"; }).join("");
+  why += top.warn.map(function(w){ return '<li class="warn">' + esc(w) + "</li>"; }).join("");
+  why += top.ruled.map(function(w){ return '<li class="warn">' + esc(w) + "</li>"; }).join("");
+
+  html += '<div class="top-pick" style="--pick:' + m.color + '">' +
+    '<span class="pick-kicker">' + esc(r.ok.length ? t("bestMatch") : t("closest")) + "</span>" +
+    '<div class="pick-name">' + m.name + (m.adv ? '<span class="adv-badge">' + esc(t("advBadge")) + "</span>" : "") + "</div>" +
+    '<div class="pick-full">' + esc(m.full) + " — " + esc(txt.tag) + "</div>" +
+    '<ul class="pick-why">' + why + "</ul>" + numbersHtml(m) +
     '<div class="pick-actions">' +
-      '<button type="button" class="btn small primary" id="pick-detail">Full ' + m.name + ' profile</button>' +
-      '<button type="button" class="btn small" id="pick-compare">Compare ' + m.name + ' with the runner-up</button>' +
-    '</div>';
+      '<button type="button" class="btn small primary" id="pick-detail">' + esc(t("fullProfile")) + ": " + m.name + "</button>" +
+      (alts.length ? '<button type="button" class="btn small" id="pick-compare">' + esc(t("compareAlt")) + "</button>" : "") +
+    "</div></div>";
+
+  if (alts.length){
+    html += '<h3 class="alt-title">' + esc(t("alternatives")) + '</h3><div class="alt-grid">';
+    alts.forEach(function(entry){
+      var a = entry.r;
+      var at = a.m.txt[state.lang];
+      html += '<div class="alt" style="--c:' + a.m.color + '"><h4>' + a.m.name +
+        (a.m.adv ? '<span class="adv-badge">' + esc(t("advBadge")) + "</span>" : "") + "</h4>" +
+        '<p class="alt-why"><strong>' + esc(entry.blocked ? t("altBlocked") : t("altWhy")) + "</strong> " +
+          esc(entry.blocked ? a.ruled[0] : (a.why[0] || at.tag)) + "</p>" +
+        '<div class="alt-nums">' + esc(t("nHdt")) + " ~" + a.m.heat + " °C<br>" +
+        esc(t("nNozzle")) + " " + a.m.nozzle + " · " + esc(t("nBed")) + " " + a.m.bed + "<br>" +
+        a.m.price + "/kg · " + esc(t("enc"+a.m.enc)) + "</div>" +
+        '<button type="button" class="btn small" data-detail="' + a.m.id + '">' + esc(t("details")) + "</button></div>";
+    });
+    html += "</div>";
+  }
+
+  if (r.out.length){
+    html += '<div class="ruled"><h4>' + esc(t("ruledTitle")) + '</h4><ul class="ruled-list">';
+    r.out.forEach(function(o){
+      html += '<li><span class="r-name">' + o.m.name + '</span><span class="r-why">' + esc(o.ruled[0]) + "</span></li>";
+    });
+    html += "</ul></div>";
+  }
+
+  html += '<p class="result-note">' + esc(t("typical")) + " " + esc(t("linkNote")) + "</p>" +
+    '<div class="copy-row"><button type="button" class="btn small" id="copy-result">' + esc(t("copyResult")) +
+    '</button><span class="copy-ok" id="copy-ok" aria-live="polite"></span></div>';
+
+  html += '<details class="all-ranked"><summary>' + esc(t("allRanked")) + '</summary><ol class="rank-list">';
+  r.all.forEach(function(x, i){
+    html += '<li><button type="button" class="rank-row' + (x.ruled.length ? " out" : "") +
+      '" style="--c:' + x.m.color + '" data-detail="' + x.m.id + '">' +
+      '<span class="rank-pos">' + (i+1) + '</span><span class="rank-name"><span class="dot"></span>' + x.m.name + "</span>" +
+      '<span class="rank-bar"><span class="rank-fill" style="display:block;width:' + x.score + '%"></span></span>' +
+      '<span class="rank-score">' + x.score + "%</span>" +
+      (x.ruled.length ? '<span class="rank-flag">' + esc(x.ruled[0]) + "</span>" : "") +
+      "</button></li>";
+  });
+  html += "</ol></details>";
+
+  box.innerHTML = html;
+
   document.getElementById("pick-detail").addEventListener("click", function(){ showDetail(m.id, true); });
-  document.getElementById("pick-compare").addEventListener("click", function(){
-    compareIds = [list[0].m.id, list[1].m.id];
+  var pc = document.getElementById("pick-compare");
+  if (pc) pc.addEventListener("click", function(){
+    compareIds = [top.m.id, alts[0].r.m.id];
     renderCards(); renderCompare();
     document.getElementById("compare").scrollIntoView({behavior:"smooth", block:"start"});
   });
-
-  var ol = document.getElementById("rank-list");
-  ol.innerHTML = "";
-  list.forEach(function(r, i){
-    var li = document.createElement("li");
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.className = "rank-row";
-    btn.style.setProperty("--c", r.m.color);
-    btn.setAttribute("aria-label", r.m.name + ", " + r.score + " percent match. View profile.");
-    btn.innerHTML =
-      '<span class="rank-pos">' + (i+1) + '</span>' +
-      '<span class="rank-name"><span class="dot"></span>' + r.m.name + '</span>' +
-      '<span class="rank-bar"><span class="rank-fill" style="display:block;width:' + r.score + '%"></span></span>' +
-      '<span class="rank-score">' + r.score + '%</span>' +
-      (r.flag ? '<span class="rank-flag">' + r.flag + '</span>' : '');
-    btn.addEventListener("click", function(){ showDetail(r.m.id, true); });
-    li.appendChild(btn);
-    ol.appendChild(li);
+  Array.prototype.forEach.call(box.querySelectorAll("[data-detail]"), function(b){
+    b.addEventListener("click", function(){ showDetail(b.getAttribute("data-detail"), true); });
+  });
+  document.getElementById("copy-result").addEventListener("click", function(){
+    var lines = [
+      "Filament Selector — " + m.name + " (" + m.full + ")",
+      txt.tag,
+      t("nHdt") + ": ~" + m.heat + " °C · " + t("nNozzle") + ": " + m.nozzle + " · " + t("nBed") + ": " + m.bed + " · " + m.price + "/kg",
+      t("enc"+m.enc) + " · " + t("dry"+m.dry),
+      t("typical")
+    ].join("\n");
+    function done(){ document.getElementById("copy-ok").textContent = t("copied"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lines).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = lines; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
   });
 }
 
-/* ============================================================
-   Material cards + filters + detail
-   ============================================================ */
+/* ===================== cards, detail, compare, sheet ===================== */
 var FILTERS = [
-  {v:"all", label:"All seven"},
-  {v:"easy", label:"Easy on an open printer"},
-  {v:"outdoor", label:"Outdoors / UV"},
-  {v:"flexible", label:"Flexible"},
-  {v:"hot", label:"Heat resistant"},
-  {v:"functional", label:"Functional parts"}
+  {v:"all", k:"fAll"}, {v:"easy", k:"fEasy"}, {v:"outdoor", k:"fOutdoor"},
+  {v:"flexible", k:"fFlexible"}, {v:"hot", k:"fHot"}, {v:"functional", k:"fFunctional"}
 ];
-var activeFilter = "all";
-var compareIds = ["pla","petg","asa"];
-
-var filtersEl = document.getElementById("filters");
-FILTERS.forEach(function(f){
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "preset"; b.textContent = f.label;
-  b.setAttribute("aria-pressed", f.v === activeFilter ? "true" : "false");
-  b.addEventListener("click", function(){
-    activeFilter = f.v;
-    Array.prototype.forEach.call(filtersEl.children, function(x, i){
-      x.setAttribute("aria-pressed", FILTERS[i].v === activeFilter ? "true" : "false");
-    });
-    renderCards();
+function renderFilters(){
+  var el = document.getElementById("filters");
+  el.innerHTML = "";
+  el.setAttribute("aria-label", t("matTitle"));
+  FILTERS.forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "preset"; b.textContent = t(f.k);
+    b.setAttribute("aria-pressed", f.v === activeFilter ? "true" : "false");
+    b.addEventListener("click", function(){ activeFilter = f.v; renderFilters(); renderCards(); });
+    el.appendChild(b);
   });
-  filtersEl.appendChild(b);
-});
-
-function meter(label, val, display){
-  return '<div class="meter"><span class="m-label">' + label + '</span>' +
-    '<span class="m-track"><span class="m-fill" style="display:block;width:' + (val/5*100) + '%"></span></span>' +
-    '<span class="m-val">' + display + '</span></div>';
 }
-
+function meter(label, val, display){
+  return '<div class="meter"><span class="m-label">' + esc(label) + '</span>' +
+    '<span class="m-track"><span class="m-fill" style="display:block;width:' + Math.min(100, val/5*100) + '%"></span></span>' +
+    '<span class="m-val">' + display + "</span></div>";
+}
 function renderCards(){
   var box = document.getElementById("cards");
   box.innerHTML = "";
-  MATERIALS.filter(function(m){ return activeFilter === "all" || m.tags.indexOf(activeFilter) !== -1; })
-  .forEach(function(m){
-    var card = document.createElement("article");
-    card.className = "card";
-    card.style.setProperty("--c", m.color);
-    var inCompare = compareIds.indexOf(m.id) !== -1;
-    card.innerHTML =
-      '<div class="card-top"><div class="mini-spool" aria-hidden="true"></div>' +
-        '<div><h3>' + m.name + '</h3><div class="full">' + m.full + '</div></div></div>' +
-      '<p class="tagline">' + m.tagline + '</p>' +
-      '<div class="meters">' +
-        meter("Heat limit", Math.min(5, m.heatC/28), m.heatC + "°C") +
-        meter("Strength", m.strength, m.strength + "/5") +
-        meter("Ease", m.ease, m.ease + "/5") +
-        meter("UV / weather", m.uv, m.uv + "/5") +
-      '</div>' +
-      '<p class="best"><strong>Best for</strong>' + m.best + '</p>' +
-      '<p class="watch">Watch out: ' + m.watch + '</p>' +
-      '<div class="card-actions">' +
-        '<button type="button" class="btn" data-act="detail">Details</button>' +
-        '<button type="button" class="btn" data-act="compare" aria-pressed="' + inCompare + '">' +
-          (inCompare ? "✓ Comparing" : "Compare") + '</button>' +
-      '</div>';
-    card.querySelector('[data-act="detail"]').addEventListener("click", function(){ showDetail(m.id, true); });
-    card.querySelector('[data-act="compare"]').addEventListener("click", function(){ toggleCompare(m.id); });
-    box.appendChild(card);
-  });
-  if (!box.children.length){
-    box.innerHTML = '<p style="color:var(--muted)">No material matches that filter.</p>';
-  }
+  visibleMaterials()
+    .filter(function(m){ return activeFilter === "all" || m.tags.indexOf(activeFilter) !== -1; })
+    .forEach(function(m){
+      var txt = m.txt[state.lang];
+      var inCompare = compareIds.indexOf(m.id) !== -1;
+      var card = document.createElement("article");
+      card.className = "card"; card.style.setProperty("--c", m.color);
+      card.innerHTML =
+        '<div class="card-top"><div class="mini-spool" aria-hidden="true"></div><div><h3>' + m.name +
+          (m.adv ? '<span class="adv-badge">' + esc(t("advBadge")) + "</span>" : "") +
+          '</h3><div class="full">' + esc(m.full) + "</div></div></div>" +
+        '<p class="tagline">' + esc(txt.tag) + "</p>" +
+        '<div class="card-nums">' + esc(t("nHdt")) + " ~" + m.heat + " °C · " + m.price + "/kg<br>" +
+          esc(t("nNozzle")) + " " + m.nozzle + " · " + esc(t("nBed")) + " " + m.bed + "</div>" +
+        '<div class="meters">' +
+          meter(t("mHeat"), Math.min(5, m.heat/28), m.heat + "°C") +
+          meter(t("mStrength"), m.str, m.str + "/5") +
+          meter(t("mEase"), m.ease, m.ease + "/5") +
+          meter(t("mUv"), m.uv, m.uv + "/5") +
+        "</div>" +
+        '<p class="best"><strong>' + esc(t("bestFor")) + "</strong>" + esc(txt.best) + "</p>" +
+        '<p class="watch">' + esc(t("wWatch")) + esc(txt.watch) + "</p>" +
+        '<div class="card-actions">' +
+          '<button type="button" class="btn" data-act="detail">' + esc(t("details")) + "</button>" +
+          '<button type="button" class="btn" data-act="compare" aria-pressed="' + inCompare + '">' +
+            esc(inCompare ? t("comparing") : t("compare")) + "</button></div>";
+      card.querySelector('[data-act="detail"]').addEventListener("click", function(){ showDetail(m.id, true); });
+      card.querySelector('[data-act="compare"]').addEventListener("click", function(){ toggleCompare(m.id); });
+      box.appendChild(card);
+    });
 }
-
 function toggleCompare(id){
   var i = compareIds.indexOf(id);
   if (i !== -1) compareIds.splice(i, 1);
-  else {
-    compareIds.push(id);
-    if (compareIds.length > 3) compareIds.shift(); /* oldest makes room */
-  }
+  else { compareIds.push(id); if (compareIds.length > 3) compareIds.shift(); }
   renderCards(); renderCompare();
 }
-
 function showDetail(id, scroll){
-  var m = byId[id];
+  detailId = id;
+  var m = byId[id], txt = m.txt[state.lang];
   var d = document.getElementById("detail");
   d.className = "panel detail open";
   d.innerHTML =
-    '<div class="detail-head"><h3 style="color:' + m.color + '">' + m.name + '</h3>' +
-      '<span style="color:var(--muted)">' + m.full + ' — ' + m.tagline + '</span>' +
-      '<button type="button" class="btn small detail-close" id="detail-close">Close</button></div>' +
+    '<div class="detail-head"><h3 style="color:' + m.color + '">' + m.name + "</h3>" +
+      '<span style="color:var(--muted)">' + esc(m.full) + " — " + esc(txt.tag) + "</span>" +
+      '<button type="button" class="btn small detail-close" id="detail-close">' + esc(t("close")) + "</button></div>" +
     '<div class="detail-grid">' +
-      '<div><h4>Why choose it</h4><ul>' + m.pros.map(function(p){return "<li>"+p+"</li>";}).join("") + '</ul>' +
-        '<h4 style="margin-top:18px">Where it struggles</h4><ul>' + m.cons.map(function(c){return "<li>"+c+"</li>";}).join("") + '</ul></div>' +
-      '<div><h4>Properties (typical)</h4><table class="spec-table">' +
-        '<tr><td>Heat limit</td><td>~' + m.heatC + ' °C</td></tr>' +
-        '<tr><td>Glass transition</td><td>' + m.tg + '</td></tr>' +
-        '<tr><td>Tensile strength</td><td>' + m.tensile + '</td></tr>' +
-        '<tr><td>Strength / impact</td><td>' + m.strength + '/5 · ' + m.impact + '/5</td></tr>' +
-        '<tr><td>Flexibility</td><td>' + m.flex + '/5</td></tr>' +
-        '<tr><td>UV / weather</td><td>' + m.uv + '/5</td></tr>' +
-        '<tr><td>Chemical resistance</td><td style="font-family:inherit;text-align:left">' + m.chemical + '</td></tr>' +
-        '<tr><td>Warping</td><td>' + m.warp + '</td></tr>' +
-        '<tr><td>Relative cost</td><td>' + "€".repeat(m.cost) + '</td></tr>' +
-      '</table>' + (m.id === "nylon" ? '<p style="font-size:.85rem;color:var(--muted)">* Nylon’s glass transition is low, but crystallinity keeps it useful at higher temperatures; absorbed moisture lowers both.</p>' : '') + '</div>' +
-      '<div><h4>Print settings</h4><table class="spec-table">' +
-        '<tr><td>Nozzle</td><td>' + m.nozzle + '</td></tr>' +
-        '<tr><td>Bed</td><td>' + m.bed + '</td></tr>' +
-        '<tr><td>Enclosure</td><td>' + m.enclosure + '</td></tr>' +
-        '<tr><td>Drying</td><td>' + m.drying + '</td></tr>' +
-        '<tr><td>Part-cooling fan</td><td>' + m.fan + '</td></tr>' +
-      '</table>' +
-      '<h4 style="margin-top:18px">Best for</h4><p style="margin:0">' + m.best + '</p>' +
-      '<h4 style="margin-top:18px">Workshop tip</h4><p style="margin:0">' + m.tip + '</p></div>' +
-    '</div>';
+      "<div><h4>" + esc(t("whyChoose")) + "</h4><p>" + esc(txt.best) + "</p>" +
+        "<h4>" + esc(t("wWatch").replace(/:\s*$/,"")) + "</h4><p>" + esc(txt.watch) + "</p>" +
+        "<h4>" + esc(t("tip")) + "</h4><p>" + esc(txt.tip) + "</p></div>" +
+      "<div><h4>" + esc(t("matTitle")) + '</h4><table class="spec-table">' +
+        "<tr><td>" + esc(t("pHeat")) + "</td><td>~" + m.heat + " °C</td></tr>" +
+        "<tr><td>" + esc(t("pPrice")) + "</td><td>" + m.price + "</td></tr>" +
+        "<tr><td>" + esc(t("pStrength")) + "</td><td>" + m.str + "/5 · " + m.imp + "/5</td></tr>" +
+        "<tr><td>" + esc(t("pFlex")) + "</td><td>" + m.flex + "/5</td></tr>" +
+        "<tr><td>" + esc(t("pUv")) + "</td><td>" + m.uv + "/5</td></tr>" +
+        "<tr><td>" + esc(t("pWarp")) + "</td><td>" + esc(t("warp_"+m.warp)) + "</td></tr>" +
+      "</table></div>" +
+      "<div><h4>" + esc(t("settings")) + '</h4><table class="spec-table">' +
+        "<tr><td>" + esc(t("nNozzle")) + "</td><td>" + m.nozzle + "</td></tr>" +
+        "<tr><td>" + esc(t("nBed")) + "</td><td>" + m.bed + "</td></tr>" +
+        "<tr><td>" + esc(t("pEnc")) + "</td><td>" + esc(t("enc"+m.enc)) + "</td></tr>" +
+        "<tr><td>" + esc(t("pDry")) + "</td><td>" + esc(t("dry"+m.dry)) + "</td></tr>" +
+        "<tr><td>" + esc(t("pFan")) + "</td><td>" + m.fan + "</td></tr>" +
+      "</table><p style=\"font-size:.87rem;color:var(--muted);margin-top:14px\">" + esc(t("typical")) + "</p></div>" +
+    "</div>";
   document.getElementById("detail-close").addEventListener("click", function(){
-    d.className = "panel detail"; d.innerHTML = "";
+    detailId = null; d.className = "panel detail"; d.innerHTML = "";
   });
   if (scroll) d.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 
-/* ============================================================
-   Comparison table
-   ============================================================ */
-var COMPARE_ROWS = [
-  { label:"Heat limit", get:function(m){ return "~" + m.heatC + " °C"; }, best:function(m){ return m.heatC; } },
-  { label:"Strength", get:function(m){ return m.strength + " / 5"; }, best:function(m){ return m.strength; } },
-  { label:"Impact toughness", get:function(m){ return m.impact + " / 5"; }, best:function(m){ return m.impact; } },
-  { label:"Flexibility", get:function(m){ return m.flex + " / 5"; }, best:function(m){ return m.flex; } },
-  { label:"UV / weather", get:function(m){ return m.uv + " / 5"; }, best:function(m){ return m.uv; } },
-  { label:"Ease of printing", get:function(m){ return m.ease + " / 5"; }, best:function(m){ return m.ease; } },
-  { label:"Surface finish", get:function(m){ return m.finish + " / 5"; }, best:function(m){ return m.finish; } },
-  { label:"Relative cost", get:function(m){ return "€".repeat(m.cost); }, best:function(m){ return -m.cost; } },
-  { label:"Nozzle", get:function(m){ return m.nozzle; } },
-  { label:"Bed", get:function(m){ return m.bed; } },
-  { label:"Enclosure", get:function(m){ return m.enclosure; } },
-  { label:"Drying", get:function(m){ return m.drying; } },
-  { label:"Warping", get:function(m){ return m.warp; } },
-  { label:"Best for", get:function(m){ return m.best; } }
-];
-
 function renderCompare(){
+  var rows = [
+    {label:t("pHeat"), get:function(m){ return "~" + m.heat + " °C"; }, best:function(m){ return m.heat; }},
+    {label:t("pPrice"), get:function(m){ return m.price + "/kg"; }, best:function(m){ return -m.cost; }},
+    {label:t("mStrength"), get:function(m){ return m.str + " / 5"; }, best:function(m){ return m.str; }},
+    {label:t("pFlex"), get:function(m){ return m.flex + " / 5"; }, best:function(m){ return m.flex; }},
+    {label:t("pUv"), get:function(m){ return m.uv + " / 5"; }, best:function(m){ return m.uv; }},
+    {label:t("mEase"), get:function(m){ return m.ease + " / 5"; }, best:function(m){ return m.ease; }},
+    {label:t("nNozzle"), get:function(m){ return m.nozzle; }},
+    {label:t("nBed"), get:function(m){ return m.bed; }},
+    {label:t("pEnc"), get:function(m){ return t("enc"+m.enc); }},
+    {label:t("pDry"), get:function(m){ return t("dry"+m.dry); }},
+    {label:t("pWarp"), get:function(m){ return t("warp_"+m.warp); }},
+    {label:t("cBest"), get:function(m){ return m.txt[state.lang].best; }}
+  ];
   var box = document.getElementById("compare-box");
   var hint = document.getElementById("compare-hint");
-  var mats = compareIds.map(function(id){ return byId[id]; });
+  var mats = compareIds.map(function(id){ return byId[id]; }).filter(Boolean);
   if (mats.length < 2){
-    box.innerHTML = '<p style="padding:26px;margin:0;color:var(--muted)">Choose at least two materials with the <strong>Compare</strong> button on their cards above.</p>';
-    hint.textContent = mats.length === 1 ? mats[0].name + " selected — add one or two more." : "";
+    box.innerHTML = '<p style="padding:26px;margin:0;color:var(--muted)">' + t("cmpPick") + "</p>";
+    hint.textContent = mats.length === 1 ? mats[0].name + " " + t("cmpOne") : "";
     return;
   }
-  var html = '<table class="compare-table"><thead><tr><th scope="col"><span class="mono" style="font-size:.74rem;color:var(--muted);letter-spacing:.1em">PROPERTY</span></th>';
+  var html = '<table class="compare-table"><thead><tr><th scope="col"><span class="mono" style="font-size:.74rem;color:var(--muted);letter-spacing:.1em">' + esc(t("cProperty")) + "</span></th>";
   mats.forEach(function(m){
-    html += '<th scope="col" style="--c:' + m.color + ';color:' + m.color + '">' + m.name + '</th>';
+    html += '<th scope="col" style="--c:' + m.color + ";color:" + m.color + '">' + m.name + "</th>";
   });
-  html += '</tr></thead><tbody>';
-  COMPARE_ROWS.forEach(function(row){
-    var bestVal = null;
-    if (row.best) bestVal = Math.max.apply(null, mats.map(row.best));
-    html += '<tr><th scope="row">' + row.label + '</th>';
+  html += "</tr></thead><tbody>";
+  rows.forEach(function(row){
+    var bestVal = row.best ? Math.max.apply(null, mats.map(row.best)) : null;
+    html += '<tr><th scope="row">' + esc(row.label) + "</th>";
     mats.forEach(function(m){
-      var isBest = row.best && row.best(m) === bestVal && mats.length > 1;
-      html += '<td class="' + (isBest ? "best-cell" : "") + '">' + row.get(m) + '</td>';
+      var isBest = row.best && row.best(m) === bestVal;
+      html += '<td class="' + (isBest ? "best-cell" : "") + '">' + esc(row.get(m)) + "</td>";
     });
-    html += '</tr>';
+    html += "</tr>";
   });
-  html += '</tbody></table>';
+  html += "</tbody></table>";
   box.innerHTML = html;
-  hint.textContent = "Comparing " + mats.map(function(m){return m.name;}).join(", ") +
-    (mats.length >= 3 ? " — adding another material replaces the first one." : " — you can add one more.");
+  hint.textContent = t("cmpComparing") + " " + mats.map(function(m){ return m.name; }).join(", ") +
+    " — " + (mats.length >= 3 ? t("cmpFull") : t("cmpMore"));
 }
 
-/* ============================================================
-   Settings cheat sheet
-   ============================================================ */
-(function renderSheet(){
+function renderSheet(){
+  document.getElementById("sheet-head").innerHTML =
+    [t("sMaterial"), t("nNozzle"), t("nBed"), t("pEnc"), t("pDry"), t("pFan"), t("sFirst")]
+      .map(function(h){ return "<th>" + esc(h) + "</th>"; }).join("");
   var tbody = document.querySelector("#sheet tbody");
-  MATERIALS.forEach(function(m){
+  tbody.innerHTML = "";
+  visibleMaterials().forEach(function(m){
     var tr = document.createElement("tr");
     tr.innerHTML =
-      '<th scope="row" style="color:' + m.color + '">' + m.name + '</th>' +
-      '<td data-label="Nozzle">' + m.nozzle + '</td>' +
-      '<td data-label="Bed">' + m.bed + '</td>' +
-      '<td data-label="Enclosure">' + m.enclosure + '</td>' +
-      '<td data-label="Drying">' + m.drying + '</td>' +
-      '<td data-label="Fan">' + m.fan + '</td>' +
-      '<td class="note">' + m.tip + '</td>';
+      '<th scope="row" style="color:' + m.color + '">' + m.name + "</th>" +
+      '<td data-label="' + esc(t("nNozzle")) + '">' + m.nozzle + "</td>" +
+      '<td data-label="' + esc(t("nBed")) + '">' + m.bed + "</td>" +
+      '<td data-label="' + esc(t("pEnc")) + '">' + esc(t("enc"+m.enc)) + "</td>" +
+      '<td data-label="' + esc(t("pDry")) + '">' + esc(t("dry"+m.dry)) + "</td>" +
+      '<td data-label="' + esc(t("pFan")) + '">' + m.fan + "</td>" +
+      '<td class="note">' + esc(m.txt[state.lang].tip) + "</td>";
     tbody.appendChild(tr);
   });
-})();
+}
 
-renderControls();
-renderResults();
-renderCards();
-renderCompare();
+/* ===================== wiring ===================== */
+function update(){
+  syncHash();
+  renderStatic(); renderControls(); renderResults();
+  renderFilters(); renderCards(); renderCompare(); renderSheet();
+  if (detailId) showDetail(detailId, false);
+}
+Array.prototype.forEach.call(document.querySelectorAll("#lang-seg button"), function(b){
+  b.addEventListener("click", function(){ state.lang = b.getAttribute("data-lang"); update(); });
+});
+document.getElementById("adv-toggle").addEventListener("click", function(){
+  state.adv = !state.adv;
+  if (!state.adv) compareIds = compareIds.filter(function(id){ return !byId[id].adv; });
+  if (compareIds.length < 2) compareIds = ["pla","petg","asa"];
+  update();
+});
+loadHash();
+update();
 </script>
 </body>
 </html>
