@@ -4,12 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Choose the right 3D printing filament — PLA, PETG, TPU, ASA, ABS, nylon or PC — in three plain steps, checked against your printer. English, Türkçe, Nederlands." />
-<link rel="icon" href="data:," />
-<title>Filament Selector — PLA, PETG, TPU, ASA, ABS, Nylon, PC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Pick the right 3D printing filament for your part, checked against your printer. PLA, PETG, TPU, ASA, ABS, nylon or PC. English, Türkçe, Nederlands." />
+<meta name="theme-color" content="#e85a17" />
+<link rel="canonical" href="https://filament-selector.vercel.app/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Filament Selector — pick the right 3D printing filament" />
+<meta property="og:description" content="Pick what you are printing and get one filament answer, checked against your printer." />
+<meta property="og:url" content="https://filament-selector.vercel.app/" />
+<meta property="og:image" content="https://filament-selector.vercel.app/og.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Filament Selector" />
+<meta name="twitter:description" content="Pick what you are printing and get one filament answer, checked against your printer." />
+<meta name="twitter:image" content="https://filament-selector.vercel.app/og.svg" />
+<title>Filament Selector — pick the right 3D printing filament</title>
 <style>
   :root{
     --bg:#edf0f3; --panel:#ffffff; --panel2:#f6f8fa; --ink:#141a20; --muted:#5b6773;
@@ -30,14 +38,14 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     font-size:16px; line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  button{font:inherit; cursor:pointer; min-height:2.25rem}
+  button{font:inherit; cursor:pointer; min-height:44px}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:8px}
   a{color:var(--accent); font-weight:600}
-  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif; line-height:1.08; margin:0}
+  h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.08; margin:0; font-weight:800}
   .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 
@@ -57,7 +65,7 @@
   /* ---------- hero ---------- */
   .hero{padding:38px 0 26px}
   .hero-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:36px; align-items:center}
-  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px}
   h1{font-size:clamp(2.2rem,6vw,3.8rem); font-weight:900; letter-spacing:-.02em}
   h1 .hl{color:var(--accent)}
   .lede{font-size:1.13rem; color:var(--muted); max-width:36rem; margin:18px 0 24px}
@@ -87,7 +95,7 @@
   .spool.s3{--c:#2b6cb0; right:0; top:78px; z-index:2}
   .spool-tag{
     position:absolute; z-index:4; background:var(--panel); border:1px solid var(--line);
-    border-radius:10px; padding:5px 10px; font-family:"IBM Plex Mono",monospace;
+    border-radius:10px; padding:5px 10px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     font-size:.78rem; font-weight:600; box-shadow:0 8px 20px rgba(10,18,28,.16); white-space:nowrap;
   }
   .tag1{left:2%; bottom:6px}.tag2{left:38%; bottom:34px}.tag3{right:1%; bottom:0}
@@ -103,7 +111,7 @@
   .selector{display:grid; grid-template-columns:1fr 1fr; overflow:hidden}
   .controls{padding:28px; border-right:1px solid var(--line)}
   .results{padding:28px; background:var(--panel2)}
-  .presets-label,.q-label{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .presets-label,.q-label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
   .presets{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 8px}
   .preset{
     padding:10px 15px; border-radius:999px; border:1.5px solid var(--line2);
@@ -114,7 +122,7 @@
   .presets-hint{color:var(--muted); font-size:.9rem; margin:0 0 24px}
   .question{margin-bottom:22px}
   .q-head{display:flex; align-items:baseline; gap:10px; margin-bottom:9px}
-  .q-num{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent); font-size:.85rem}
+  .q-num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:600; color:var(--accent); font-size:.85rem}
   .q-title{font-weight:700; font-size:1.05rem}
   .pills{display:flex; flex-wrap:wrap; gap:8px; margin-left:34px}
   .pill{
@@ -142,7 +150,7 @@
   .design-line strong{color:var(--ink)}
   .top-pick{border:2px solid var(--accent); border-radius:16px; padding:22px; background:var(--panel); position:relative; overflow:hidden}
   .top-pick::before{content:""; position:absolute; inset:0 auto 0 0; width:8px; background:var(--pick,#e85a17)}
-  .pick-kicker{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--accent)}
+  .pick-kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.74rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--accent)}
   .pick-name{font-family:"Archivo",sans-serif; font-size:2.6rem; font-weight:900; line-height:1; margin:6px 0 2px}
   .pick-full{color:var(--muted); font-size:.95rem}
   .pick-why{margin:14px 0 0; padding:0; list-style:none}
@@ -152,9 +160,9 @@
   .numbers{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:18px}
   .num{background:var(--chip); border-radius:11px; padding:10px 12px}
   .num .n-label{display:block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
-  .num .n-val{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.95rem}
+  .num .n-val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:600; font-size:.95rem}
   .pick-settings{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
-  .setting-chip{background:var(--chip); border-radius:9px; padding:6px 11px; font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-weight:600}
+  .setting-chip{background:var(--chip); border-radius:9px; padding:6px 11px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.82rem; font-weight:600}
   .pick-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
   .no-fit{border:1.5px solid var(--warn); background:var(--panel); border-radius:14px; padding:16px 18px; margin-bottom:14px; font-weight:600}
   .no-fit strong{color:var(--warn)}
@@ -165,7 +173,7 @@
   .alt::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--c)}
   .alt h4{font-family:"Archivo",sans-serif; font-size:1.35rem; font-weight:900; margin:4px 0 2px}
   .alt .alt-why{font-size:.9rem; color:var(--muted); margin:6px 0 10px}
-  .alt .alt-nums{font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; line-height:1.7}
+  .alt .alt-nums{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; font-weight:600; line-height:1.7}
   .alt .btn{margin-top:12px}
 
   .ruled{margin-top:24px}
@@ -188,12 +196,25 @@
   }
   .rank-row:hover{border-color:var(--accent)}
   .rank-row.out{opacity:.62}
-  .rank-pos{font-family:"IBM Plex Mono",monospace; color:var(--muted); font-weight:600}
+  .rank-pos{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--muted); font-weight:600}
   .rank-name{font-weight:800; font-family:"Archivo",sans-serif; display:flex; align-items:center; gap:8px}
   .dot{width:12px; height:12px; border-radius:50%; background:var(--c); flex:none; box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
   .rank-bar{height:8px; border-radius:99px; background:var(--chip); overflow:hidden}
   .rank-fill{height:100%; background:var(--c); border-radius:99px; transition:width .45s ease}
-  .rank-score{font-family:"IBM Plex Mono",monospace; font-weight:600; text-align:right}
+  .rank-score{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:600; text-align:right}
+  .rank-note{font-size:.82rem; color:var(--muted); margin:8px 0 0}
+  .based-on{font-size:.92rem; color:var(--muted); margin:0 0 12px}
+  .pick-watch{font-size:.95rem; color:var(--warn); font-weight:600; margin:10px 0 0}
+  .pick-fumes{font-size:.92rem; color:var(--bad); font-weight:600; margin:6px 0 0}
+  .hw-hint{display:block; font-size:.82rem; color:var(--muted); margin:4px 0 0; font-weight:500}
+  .part-temp{margin-top:18px; padding-top:14px; border-top:1px solid var(--line)}
+  .part-temp .pt-label{font-weight:700; font-size:.95rem; margin-bottom:6px}
+  .sources{margin-top:22px; padding-top:18px; border-top:1px solid var(--line); font-size:.88rem; color:var(--muted)}
+  .sources h3{font-size:1rem; color:var(--ink); margin:0 0 8px}
+  .sources ul{margin:8px 0 0; padding-left:1.1rem}
+  .sources li{margin:4px 0}
+  .compare-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .heat-note{font-size:.78rem; color:var(--muted); font-weight:500}
   .rank-flag{grid-column:2 / -1; font-size:.85rem; color:var(--bad); font-weight:600}
 
   /* ---------- material cards ---------- */
@@ -211,15 +232,15 @@
   .mini-spool::after{content:""; position:absolute; inset:36%; border-radius:50%; background:var(--panel); box-shadow:inset 0 0 0 2px var(--line2)}
   .card h3{font-size:1.45rem; font-weight:900}
   .card .full{color:var(--muted); font-size:.86rem}
-  .adv-badge{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.68rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 8px; margin-left:8px; vertical-align:middle}
+  .adv-badge{display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.68rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 8px; margin-left:8px; vertical-align:middle}
   .card .tagline{font-weight:600; margin:0}
-  .card .card-nums{font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-weight:600; background:var(--chip); border-radius:10px; padding:9px 12px; line-height:1.75}
+  .card .card-nums{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.82rem; font-weight:600; background:var(--chip); border-radius:10px; padding:9px 12px; line-height:1.75}
   .meters{display:grid; gap:7px; margin:4px 0}
   .meter{display:grid; grid-template-columns:96px 1fr 40px; align-items:center; gap:9px; font-size:.85rem}
   .meter .m-label{color:var(--muted); font-weight:600}
   .meter .m-track{height:7px; background:var(--chip); border-radius:99px; overflow:hidden}
   .meter .m-fill{height:100%; background:var(--c); border-radius:99px}
-  .meter .m-val{font-family:"IBM Plex Mono",monospace; font-size:.8rem; text-align:right}
+  .meter .m-val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; text-align:right}
   .card .best{font-size:.93rem; margin:0}
   .card .best strong{display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:2px}
   .card .watch{font-size:.9rem; color:var(--warn); margin:0; font-weight:600}
@@ -234,12 +255,12 @@
   .detail-head h3{font-size:2rem; font-weight:900}
   .detail-close{margin-left:auto}
   .detail-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:26px; margin-top:16px}
-  .detail h4{margin:0 0 10px; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-family:"IBM Plex Mono",monospace}
+  .detail h4{margin:0 0 10px; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .detail p{margin:0 0 14px}
   .spec-table{width:100%; border-collapse:collapse; font-size:.93rem}
   .spec-table td{padding:7px 0; border-bottom:1px solid var(--line); vertical-align:top}
   .spec-table td:first-child{color:var(--muted); font-weight:600; padding-right:14px}
-  .spec-table td:last-child{font-family:"IBM Plex Mono",monospace; font-size:.88rem; text-align:right}
+  .spec-table td:last-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88rem; text-align:right}
 
   /* ---------- compare + sheet ---------- */
   .compare-scroll{overflow:hidden}
@@ -252,15 +273,15 @@
   .compare-hint{color:var(--muted); font-size:.92rem; margin:14px 2px 0}
   .sheet{width:100%; border-collapse:collapse; font-size:.94rem}
   .sheet th,.sheet td{padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
-  .sheet thead th{font-family:"IBM Plex Mono",monospace; font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+  .sheet thead th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
   .sheet tbody th{font-family:"Archivo",sans-serif; font-weight:900; font-size:1.05rem; white-space:nowrap}
-  .sheet td{font-family:"IBM Plex Mono",monospace; font-size:.87rem}
-  .sheet td.note{font-family:"Public Sans",sans-serif; font-size:.9rem; color:var(--muted)}
+  .sheet td{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.87rem}
+  .sheet td.note{font-family:system-ui,sans-serif; font-size:.9rem; color:var(--muted)}
 
   /* ---------- buying + safety ---------- */
   .buy-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .buy{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
-  .buy .buy-kicker{font-family:"IBM Plex Mono",monospace; font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+  .buy .buy-kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.74rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
   .buy h3{font-size:1.3rem; font-weight:800; margin:8px 0 10px}
   .buy p{color:var(--muted); margin:0 0 12px; font-size:.95rem}
   .buy .spools{font-weight:800; font-family:"Archivo",sans-serif; color:var(--ink)}
@@ -292,13 +313,14 @@
     .alt-grid{grid-template-columns:1fr}
     .rank-row{grid-template-columns:22px 84px 1fr 44px; padding:10px 11px; gap:8px}
     .detail{padding:20px 16px}
+    .compare-table{table-layout:auto; min-width:520px}
     .compare-table th,.compare-table td{padding:10px 8px; font-size:.85rem}
     .compare-table thead th{font-size:1rem}
     .sheet thead{display:none}
     .sheet tr{display:block; padding:14px 16px; border-bottom:1px solid var(--line)}
     .sheet th,.sheet td{display:flex; justify-content:space-between; gap:16px; border:none; padding:4px 0; text-align:right}
     .sheet tbody th{font-size:1.2rem; padding-bottom:8px}
-    .sheet td::before{content:attr(data-label); font-family:"Public Sans",sans-serif; font-weight:600; color:var(--muted); text-align:left}
+    .sheet td::before{content:attr(data-label); font-family:system-ui,sans-serif; font-weight:600; color:var(--muted); text-align:left}
     .sheet td.note{text-align:left; display:block}
     .sheet td.note::before{display:none}
     .spool-stage{min-height:215px}
@@ -425,6 +447,7 @@
   <div class="wrap foot">
     <span class="brand">Filament Selector</span>
     <span id="foot-note"></span>
+    <div class="sources" id="sources"></div>
     <span id="foot-credit"></span>
   </div>
 </footer>
@@ -441,52 +464,52 @@
    re-opens the same answer.
    ============================================================ */
 var MATERIALS = [
-{id:"pla",name:"PLA",full:"Polylactic acid",color:"#2e9e6b",adv:false,heat:52,nozzle:"190–220 °C",bed:"50–60 °C",price:"€15–25",req:200,enc:0,dry:0,hard:false,fan:"100%",warp:"vlow",ease:5,str:3,imp:2,flex:1,uv:2,fin:5,cost:1,tags:["easy"],
- txt:{en:{tag:"The easy, good-looking default — until it gets warm.",best:"Prototypes, models, display pieces, room-temperature jigs, anything where a clean surface matters most.",watch:"Softens around 55 °C — a parked car or sunny windowsill will warp it.",tip:"Keep the enclosure door open — PLA heat-creeps and clogs in a hot chamber."},
-      tr:{tag:"Kolay ve şık varsayılan — ısınana kadar.",best:"Prototipler, modeller, sergilik parçalar, oda sıcaklığında kullanılan aparatlar, yüzey kalitesinin önemli olduğu her şey.",watch:"Yaklaşık 55 °C'de yumuşar — park halindeki araba veya güneşli pencere önü eğebilir.",tip:"Kabin kapağını açık tutun — PLA sıcak kabinde ısı sürünmesiyle tıkanır."},
-      nl:{tag:"De makkelijke, mooie standaard — tot het warm wordt.",best:"Prototypes, modellen, sierstukken, hulpstukken op kamertemperatuur, alles waar een nette afwerking telt.",watch:"Wordt zacht rond 55 °C — een geparkeerde auto of zonnige vensterbank vervormt het.",tip:"Laat de behuizing open — PLA verstopt door warmtekruip in een hete kamer."}}},
-{id:"petg",name:"PETG",full:"Glycol-modified PET",color:"#e85a17",adv:false,heat:70,nozzle:"230–250 °C",bed:"70–85 °C",price:"€18–28",req:235,enc:0,dry:1,hard:false,fan:"30–60%",warp:"low",ease:4,str:4,imp:4,flex:2,uv:3,fin:4,cost:2,tags:["easy","functional"],
- txt:{en:{tag:"The everyday functional workhorse.",best:"Brackets, enclosures, clips, garden and workshop parts — anything warm, wet or knocked around.",watch:"Strings if wet or too hot — dry it and tune retraction.",tip:"Dry at 65 °C for 4–6 h if you hear popping or cannot tune the stringing out."},
-      tr:{tag:"Günlük işlevsel parçaların iş atı.",best:"Braketler, kutular, klipsler, bahçe ve atölye parçaları — sıcak, ıslak veya darbe alan her şey.",watch:"Nemliyse veya çok sıcaksa ipliklenir — kurutun ve geri çekmeyi ayarlayın.",tip:"Çıtırtı duyuyorsanız veya ipliklenmeyi gideremiyorsanız 65 °C'de 4–6 saat kurutun."},
-      nl:{tag:"Het werkpaard voor functionele onderdelen.",best:"Beugels, behuizingen, clips, tuin- en werkplaatsdelen — alles wat warm, nat of gestoten wordt.",watch:"Trekt draden als het vochtig of te heet is — droog het en stel retractie af.",tip:"Droog 4–6 uur op 65 °C als je knetteren hoort of draden niet weg krijgt."}}},
-{id:"tpu",name:"TPU",full:"Thermoplastic polyurethane (95A)",color:"#8b5cf6",adv:false,heat:65,nozzle:"210–240 °C",bed:"40–60 °C",price:"€25–40",req:215,enc:0,dry:1,hard:false,fan:"60–100%",warp:"vlow",ease:3,str:3,imp:5,flex:5,uv:3,fin:3,cost:3,tags:["flexible","functional"],
- txt:{en:{tag:"Rubber-like: bends, grips and absorbs shocks.",best:"Feet, gaskets, grips, phone cases, bumpers — anything that must flex instead of snap.",watch:"Print slow. Soft grades need a direct-drive extruder.",tip:"Start at 25–35 mm/s, retraction near zero, and dry it — TPU loves moisture."},
-      tr:{tag:"Kauçuk gibi: eğilir, tutar, darbeyi emer.",best:"Ayaklar, contalar, tutacaklar, telefon kılıfları, tamponlar — kırılmak yerine esnemesi gereken her şey.",watch:"Yavaş basın. Yumuşak tipler direct-drive ekstrüder ister.",tip:"25–35 mm/s ile başlayın, geri çekmeyi sıfıra yakın tutun ve kurutun — TPU nemi sever."},
-      nl:{tag:"Rubberachtig: buigt, grijpt en dempt schokken.",best:"Voetjes, pakkingen, grepen, telefoonhoesjes, bumpers — alles wat moet buigen in plaats van breken.",watch:"Print langzaam. Zachte soorten vragen een direct-drive extruder.",tip:"Start op 25–35 mm/s, retractie bijna nul, en droog het — TPU houdt van vocht."}}},
-{id:"asa",name:"ASA",full:"Acrylonitrile styrene acrylate",color:"#2b6cb0",adv:false,heat:95,nozzle:"240–270 °C",bed:"90–110 °C",price:"€25–40",req:250,enc:1,dry:1,hard:false,fan:"0–30%",warp:"med",ease:3,str:4,imp:4,flex:2,uv:5,fin:4,cost:3,tags:["outdoor","functional","hot"],
- txt:{en:{tag:"ABS toughness that survives sunlight.",best:"Outdoor housings, garden and car parts, signs — anything living in UV and rain for years.",watch:"Fumes while printing — ventilate. Enclosure strongly recommended.",tip:"A brim plus a warm enclosure (40–50 °C chamber) kills most warping."},
-      tr:{tag:"Güneş ışığına dayanan ABS tokluğu.",best:"Dış mekân kutuları, bahçe ve araba parçaları, tabelalar — yıllarca UV ve yağmurda kalacak her şey.",watch:"Basım sırasında duman çıkarır — havalandırın. Kabin şiddetle önerilir.",tip:"Brim artı sıcak kabin (40–50 °C) eğilmenin çoğunu önler."},
-      nl:{tag:"ABS-taaiheid die zonlicht overleeft.",best:"Buitenbehuizingen, tuin- en auto-onderdelen, borden — alles dat jaren in UV en regen leeft.",watch:"Dampen tijdens het printen — ventileer. Behuizing sterk aanbevolen.",tip:"Een brim plus een warme behuizing (40–50 °C kamer) voorkomt de meeste kromtrek."}}},
-{id:"abs",name:"ABS",full:"Acrylonitrile butadiene styrene",color:"#d64545",adv:false,heat:92,nozzle:"240–270 °C",bed:"90–110 °C",price:"€18–30",req:250,enc:1,dry:1,hard:false,fan:"0–30%",warp:"high",ease:2,str:4,imp:4,flex:2,uv:1,fin:4,cost:2,tags:["functional","hot"],
- txt:{en:{tag:"The classic engineering plastic — indoors.",best:"Enclosures, car-interior parts, parts you will sand, glue or acetone-smooth.",watch:"UV turns it brittle and yellow — choose ASA outdoors.",tip:"If the part ever sees sunlight, print the same design in ASA instead."},
-      tr:{tag:"Klasik mühendislik plastiği — iç mekân için.",best:"Kutular, araba iç parçaları, zımparalayacağınız, yapıştıracağınız veya asetonla düzelteceğiniz parçalar.",watch:"UV kırılganlaştırır ve sarartır — dış mekânda ASA seçin.",tip:"Parça güneş görecekse aynı tasarımı ASA ile basın."},
-      nl:{tag:"De klassieke technische kunststof — voor binnen.",best:"Behuizingen, auto-interieurdelen, delen die je schuurt, lijmt of met aceton glad maakt.",watch:"UV maakt het bros en geel — kies buiten ASA.",tip:"Ziet het deel ooit zonlicht, print hetzelfde ontwerp dan in ASA."}}},
-{id:"nylon",name:"Nylon",full:"Polyamide — PA6 / PA12",color:"#0f766e",adv:false,heat:100,nozzle:"250–290 °C",bed:"70–100 °C",price:"€40–80",req:260,enc:1,dry:2,hard:false,fan:"0–30%",warp:"medhigh",ease:2,str:5,imp:5,flex:3,uv:3,fin:3,cost:5,tags:["functional","hot"],
- txt:{en:{tag:"Gears, hinges and parts that take a beating.",best:"Gears, living hinges, snap-fits, tool parts — anything with repeated impact or wear.",watch:"Drinks moisture from the air — a dry box is mandatory.",tip:"Dry at 70–80 °C, print from the dry box, store sealed with desiccant."},
-      tr:{tag:"Dişliler, menteşeler ve darbe alan parçalar.",best:"Dişliler, canlı menteşeler, geçmeli bağlantılar, alet parçaları — tekrarlı darbe veya aşınma olan her şey.",watch:"Havadan nem içer — kuru kutu şarttır.",tip:"70–80 °C'de kurutun, kuru kutudan basın, nem alıcıyla kapalı saklayın."},
-      nl:{tag:"Tandwielen, scharnieren en delen die klappen krijgen.",best:"Tandwielen, levende scharnieren, klikverbindingen, gereedschapsdelen — alles met herhaalde impact of slijtage.",watch:"Drinkt vocht uit de lucht — een droogbox is verplicht.",tip:"Droog op 70–80 °C, print vanuit de droogbox, bewaar afgesloten met droogmiddel."}}},
-{id:"pc",name:"PC",full:"Polycarbonate",color:"#b7791f",adv:false,heat:130,nozzle:"270–310 °C",bed:"110–130 °C",price:"€35–60",req:280,enc:2,dry:2,hard:false,fan:"0–20%",warp:"high",ease:1,str:5,imp:4,flex:1,uv:3,fin:3,cost:4,tags:["hot","functional"],
- txt:{en:{tag:"Maximum heat and stiffness, maximum demands.",best:"Hot environments, lamp and motor mounts, strong brackets near engines or heaters.",watch:"Needs 280–300 °C, a hot bed and an enclosure — or it warps and splits.",tip:"PC blends print easier than pure PC but give up some heat resistance — check the datasheet."},
-      tr:{tag:"Azami ısı ve sertlik, azami talep.",best:"Sıcak ortamlar, lamba ve motor bağlantıları, motor veya ısıtıcı yakınındaki güçlü braketler.",watch:"280–300 °C, sıcak tabla ve kabin ister — yoksa eğilir ve ayrılır.",tip:"PC karışımları saf PC'den kolay basılır ama ısı dayanımından biraz verir — veri sayfasına bakın."},
-      nl:{tag:"Maximale hitte en stijfheid, maximale eisen.",best:"Hete omgevingen, lamp- en motorsteunen, sterke beugels bij motoren of verwarmingen.",watch:"Vraagt 280–300 °C, een heet bed en een behuizing — anders trekt het krom en splijt het.",tip:"PC-blends printen makkelijker dan puur PC maar leveren hittebestendigheid in — check het datablad."}}}
+{id:"pla",name:"PLA",full:"Polylactic acid",color:"#2e9e6b",adv:false,heat:55,nozzle:"190–220 °C",bed:"50–60 °C",req:200,enc:0,dry:0,hard:false,fan:"100%",warp:"vlow",ease:5,str:3,imp:2,flex:1,uv:2,fin:5,cost:1,tags:["easy"],
+ txt:{en:{tag:"The easy, good-looking default — until it gets warm.",best:"Prototypes, models, display pieces, room-temperature jigs, anything where a clean surface matters most.",watch:"Softens around 55 °C. A parked car or sunny windowsill will warp it.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"Keep the enclosure door open — PLA heat-creeps and clogs in a hot chamber."},
+      tr:{tag:"Kolay ve şık varsayılan — ısınana kadar.",best:"Prototipler, modeller, sergilik parçalar, oda sıcaklığında kullanılan aparatlar, yüzey kalitesinin önemli olduğu her şey.",watch:"Yaklaşık 55 °C'de yumuşar. Park halindeki araba veya güneşli pencere önü eğebilir.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"Kabin kapağını açık tutun — PLA sıcak kabinde ısı sürünmesiyle tıkanır."},
+      nl:{tag:"De makkelijke, mooie standaard — tot het warm wordt.",best:"Prototypes, modellen, sierstukken, hulpstukken op kamertemperatuur, alles waar een nette afwerking telt.",watch:"Wordt zacht rond 55 °C. Een geparkeerde auto of zonnige vensterbank vervormt het.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Laat de behuizing open — PLA verstopt door warmtekruip in een hete kamer."}}},
+{id:"petg",name:"PETG",full:"Glycol-modified PET",color:"#e85a17",adv:false,heat:64,nozzle:"240–260 °C",bed:"70–85 °C",req:235,enc:0,dry:1,hard:false,fan:"30–60%",warp:"low",ease:4,str:4,imp:4,flex:2,uv:3,fin:4,cost:2,tags:["easy","functional"],
+ txt:{en:{tag:"The everyday functional workhorse.",best:"Brackets, enclosures, clips, garden and workshop parts — anything warm, wet or knocked around.",watch:"Strings if wet or too hot. Dry it and tune retraction.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"Dry at 65 °C for 4–6 h if you hear popping or cannot tune the stringing out."},
+      tr:{tag:"Günlük işlevsel parçaların iş atı.",best:"Braketler, kutular, klipsler, bahçe ve atölye parçaları — sıcak, ıslak veya darbe alan her şey.",watch:"Nemliyse veya çok sıcaksa ipliklenir. Kurutun ve geri çekmeyi ayarlayın.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"Çıtırtı duyuyorsanız veya ipliklenmeyi gideremiyorsanız 65 °C'de 4–6 saat kurutun."},
+      nl:{tag:"Het werkpaard voor functionele onderdelen.",best:"Beugels, behuizingen, clips, tuin- en werkplaatsdelen — alles wat warm, nat of gestoten wordt.",watch:"Trekt draden als het vochtig of te heet is. Droog het en stel retractie af.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Droog 4–6 uur op 65 °C als je knetteren hoort of draden niet weg krijgt."}}},
+{id:"tpu",name:"TPU",full:"Thermoplastic polyurethane (95A)",color:"#8b5cf6",adv:false,heat:65,nozzle:"210–240 °C",bed:"55–75 °C",heatNote:"typical",req:215,enc:0,dry:1,hard:false,fan:"60–100%",warp:"vlow",ease:3,str:3,imp:5,flex:5,uv:3,fin:3,cost:3,tags:["flexible","functional"],
+ txt:{en:{tag:"Rubber-like: bends, grips and absorbs shocks.",best:"Feet, gaskets, grips, phone cases, bumpers — anything that must flex instead of snap.",watch:"Print slow. Soft grades need a direct-drive extruder.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"Start at 25–35 mm/s, retraction near zero, and dry it — TPU loves moisture."},
+      tr:{tag:"Kauçuk gibi: eğilir, tutar, darbeyi emer.",best:"Ayaklar, contalar, tutacaklar, telefon kılıfları, tamponlar — kırılmak yerine esnemesi gereken her şey.",watch:"Yavaş basın. Yumuşak tipler direct-drive ekstrüder ister.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"25–35 mm/s ile başlayın, geri çekmeyi sıfıra yakın tutun ve kurutun — TPU nemi sever."},
+      nl:{tag:"Rubberachtig: buigt, grijpt en dempt schokken.",best:"Voetjes, pakkingen, grepen, telefoonhoesjes, bumpers — alles wat moet buigen in plaats van breken.",watch:"Print langzaam. Zachte soorten vragen een direct-drive extruder.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Start op 25–35 mm/s, retractie bijna nul, en droog het — TPU houdt van vocht."}}},
+{id:"asa",name:"ASA",full:"Acrylonitrile styrene acrylate",color:"#2b6cb0",adv:false,heat:86,nozzle:"240–270 °C",bed:"90–110 °C",fumes:true,req:250,enc:1,dry:1,hard:false,fan:"0–30%",warp:"med",ease:3,str:4,imp:4,flex:2,uv:5,fin:4,cost:3,tags:["outdoor","functional","hot"],
+ txt:{en:{tag:"ABS toughness that survives sunlight.",best:"Outdoor housings, garden and car parts, signs — anything living in UV and rain for years.",watch:"Fumes while printing. Ventilate. Enclosure strongly recommended.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"A brim plus a warm enclosure (40–50 °C chamber) kills most warping."},
+      tr:{tag:"Güneş ışığına dayanan ABS tokluğu.",best:"Dış mekân kutuları, bahçe ve araba parçaları, tabelalar — yıllarca UV ve yağmurda kalacak her şey.",watch:"Basım sırasında duman çıkarır. Havalandırın. Kabin şiddetle önerilir.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"Brim artı sıcak kabin (40–50 °C) eğilmenin çoğunu önler."},
+      nl:{tag:"ABS-taaiheid die zonlicht overleeft.",best:"Buitenbehuizingen, tuin- en auto-onderdelen, borden — alles dat jaren in UV en regen leeft.",watch:"Dampen tijdens het printen. Ventileer. Behuizing sterk aanbevolen.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Een brim plus een warme behuizing (40–50 °C kamer) voorkomt de meeste kromtrek."}}},
+{id:"abs",name:"ABS",full:"Acrylonitrile butadiene styrene",color:"#d64545",adv:false,heat:84,nozzle:"240–270 °C",bed:"90–110 °C",fumes:true,req:250,enc:1,dry:1,hard:false,fan:"0–30%",warp:"high",ease:2,str:4,imp:4,flex:2,uv:1,fin:4,cost:2,tags:["functional","hot"],
+ txt:{en:{tag:"The classic engineering plastic — indoors.",best:"Enclosures, car-interior parts, parts you will sand, glue or acetone-smooth.",watch:"UV turns it brittle and yellow. Choose ASA outdoors.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"If the part ever sees sunlight, print the same design in ASA instead."},
+      tr:{tag:"Klasik mühendislik plastiği — iç mekân için.",best:"Kutular, araba iç parçaları, zımparalayacağınız, yapıştıracağınız veya asetonla düzelteceğiniz parçalar.",watch:"UV kırılganlaştırır ve sarartır. Dış mekânda ASA seçin.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"Parça güneş görecekse aynı tasarımı ASA ile basın."},
+      nl:{tag:"De klassieke technische kunststof — voor binnen.",best:"Behuizingen, auto-interieurdelen, delen die je schuurt, lijmt of met aceton glad maakt.",watch:"UV maakt het bros en geel. Kies buiten ASA.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Ziet het deel ooit zonlicht, print hetzelfde ontwerp dan in ASA."}}},
+{id:"nylon",name:"Nylon",full:"Polyamide — PA6 / PA12",color:"#0f766e",adv:false,heat:50,nozzle:"250–290 °C",bed:"70–100 °C",heatNote:"typicalDepends",req:260,enc:1,dry:2,hard:false,fan:"0–30%",warp:"medhigh",ease:2,str:5,imp:5,flex:3,uv:3,fin:3,cost:5,tags:["functional","hot"],
+ txt:{en:{tag:"Gears, hinges and parts that take a beating.",best:"Gears, living hinges, snap-fits, tool parts — anything with repeated impact or wear.",watch:"Drinks moisture from the air. A dry box is mandatory.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"Dry at 70–80 °C, print from the dry box, store sealed with desiccant. PA12 is less moisture sensitive than PA6. Check your spool type."},
+      tr:{tag:"Dişliler, menteşeler ve darbe alan parçalar.",best:"Dişliler, canlı menteşeler, geçmeli bağlantılar, alet parçaları — tekrarlı darbe veya aşınma olan her şey.",watch:"Havadan nem içer. Kuru kutu şarttır.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"70–80 °C'de kurutun, kuru kutudan basın, nem alıcıyla kapalı saklayın. PA12, PA6'dan daha az nem hassastır. Makara tipinize bakın."},
+      nl:{tag:"Tandwielen, scharnieren en delen die klappen krijgen.",best:"Tandwielen, levende scharnieren, klikverbindingen, gereedschapsdelen — alles met herhaalde impact of slijtage.",watch:"Drinkt vocht uit de lucht. Een droogbox is verplicht.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Droog op 70–80 °C, print vanuit de droogbox, bewaar afgesloten met droogmiddel. PA12 is minder vochtgevoelig dan PA6. Check je spoeltype."}}},
+{id:"pc",name:"PC",full:"Polycarbonate",color:"#b7791f",adv:false,heat:93,nozzle:"270–310 °C",bed:"110–130 °C",fumes:true,req:280,enc:2,dry:2,hard:false,fan:"0–20%",warp:"high",ease:1,str:5,imp:4,flex:1,uv:3,fin:3,cost:4,tags:["hot","functional"],
+ txt:{en:{tag:"Maximum heat and stiffness, maximum demands.",best:"Hot environments, lamp and motor mounts, strong brackets near engines or heaters.",watch:"Needs 280–300 °C, a hot bed and an enclosure, or it warps and splits.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"PC blends print easier than pure PC but give up some heat resistance — check the datasheet."},
+      tr:{tag:"Azami ısı ve sertlik, azami talep.",best:"Sıcak ortamlar, lamba ve motor bağlantıları, motor veya ısıtıcı yakınındaki güçlü braketler.",watch:"280–300 °C, sıcak tabla ve kabin ister, yoksa eğilir ve ayrılır.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"PC karışımları saf PC'den kolay basılır ama ısı dayanımından biraz verir — veri sayfasına bakın."},
+      nl:{tag:"Maximale hitte en stijfheid, maximale eisen.",best:"Hete omgevingen, lamp- en motorsteunen, sterke beugels bij motoren of verwarmingen.",watch:"Vraagt 280–300 °C, een heet bed en een behuizing, anders trekt het krom en splijt het.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"PC-blends printen makkelijker dan puur PC maar leveren hittebestendigheid in — check het datablad."}}}
 ];
 MATERIALS.push(
-{id:"pla-plus",name:"PLA+",full:"Toughened PLA",color:"#57a773",adv:true,heat:57,nozzle:"200–230 °C",bed:"50–65 °C",price:"€18–30",req:205,enc:0,dry:0,hard:false,fan:"100%",warp:"vlow",ease:5,str:4,imp:3,flex:1,uv:2,fin:5,cost:2,tags:["easy","functional"],
- txt:{en:{tag:"PLA that bends a little before it snaps.",best:"Everyday indoor parts where plain PLA feels too brittle — clips, brackets, toys.",watch:"Still a PLA: heat and sunlight remain its limits.",tip:"Print it 10 °C hotter than PLA for the best layer strength."},
-      tr:{tag:"Kırılmadan önce biraz eğilen PLA.",best:"Düz PLA'nın çok kırılgan geldiği günlük iç mekân parçaları — klipsler, braketler, oyuncaklar.",watch:"Hâlâ bir PLA: ısı ve güneş sınırları olmaya devam eder.",tip:"En iyi katman dayanımı için PLA'dan 10 °C sıcak basın."},
-      nl:{tag:"PLA dat een beetje buigt voor het breekt.",best:"Alledaagse binnendelen waar gewoon PLA te bros voelt — clips, beugels, speelgoed.",watch:"Nog steeds PLA: hitte en zon blijven de grenzen.",tip:"Print het 10 °C heter dan PLA voor de beste laagsterkte."}}},
-{id:"pla-cf",name:"PLA-CF",full:"Carbon-fibre PLA",color:"#3f4750",adv:true,heat:55,nozzle:"200–230 °C",bed:"50–60 °C",price:"€30–50",req:205,enc:0,dry:1,hard:true,fan:"80–100%",warp:"vlow",ease:4,str:4,imp:2,flex:1,uv:2,fin:4,cost:4,tags:["easy","functional"],
- txt:{en:{tag:"Stiff, matte, dimensionally calm PLA.",best:"Jigs, fixtures, drone and RC frames, parts that must not flex or warp.",watch:"Carbon fibre eats a brass nozzle — hardened nozzle required. Still softens like PLA.",tip:"The matte finish hides layer lines; dry it if surfaces turn rough."},
-      tr:{tag:"Sert, mat, boyutsal olarak sakin PLA.",best:"Aparatlar, fikstürler, drone ve RC şasileri, esnememesi veya eğilmemesi gereken parçalar.",watch:"Karbon fiber pirinç nozulu yer — sertleştirilmiş nozul şart. Hâlâ PLA gibi yumuşar.",tip:"Mat yüzey katman çizgilerini gizler; yüzey pürüzlenirse kurutun."},
-      nl:{tag:"Stijf, mat, maatvast PLA.",best:"Mallen, opspanningen, drone- en RC-frames, delen die niet mogen buigen of kromtrekken.",watch:"Koolstofvezel eet een messing nozzle — geharde nozzle verplicht. Wordt nog steeds zacht als PLA.",tip:"De matte afwerking verbergt laaglijnen; droog het als het oppervlak ruw wordt."}}},
-{id:"petg-cf",name:"PETG-CF",full:"Carbon-fibre PETG",color:"#7a4a21",adv:true,heat:72,nozzle:"240–260 °C",bed:"70–85 °C",price:"€35–55",req:245,enc:0,dry:1,hard:true,fan:"30–60%",warp:"vlow",ease:4,str:5,imp:3,flex:1,uv:3,fin:4,cost:4,tags:["functional"],
- txt:{en:{tag:"PETG stiffness, without the flex.",best:"Structural brackets, machine parts, enclosures that must stay flat and rigid.",watch:"Hardened nozzle required; less forgiving than plain PETG under impact.",tip:"Far less stringing and warping than plain PETG — a good first carbon blend."},
-      tr:{tag:"Esnemesiz PETG sertliği.",best:"Yapısal braketler, makine parçaları, düz ve sert kalması gereken kutular.",watch:"Sertleştirilmiş nozul şart; darbede düz PETG'den daha az affedicidir.",tip:"Düz PETG'den çok daha az ipliklenme ve eğilme — iyi bir ilk karbon karışımı."},
-      nl:{tag:"PETG-stijfheid, zonder de buiging.",best:"Structurele beugels, machinedelen, behuizingen die vlak en stijf moeten blijven.",watch:"Geharde nozzle verplicht; minder vergevingsgezind dan gewoon PETG bij impact.",tip:"Veel minder draden en kromtrek dan gewoon PETG — een goede eerste koolstofblend."}}},
-{id:"pctg",name:"PCTG",full:"Glycol-modified PCT",color:"#c2410c",adv:true,heat:75,nozzle:"240–270 °C",bed:"70–90 °C",price:"€30–45",req:245,enc:0,dry:1,hard:false,fan:"30–60%",warp:"low",ease:4,str:4,imp:5,flex:2,uv:3,fin:4,cost:3,tags:["easy","functional","hot"],
- txt:{en:{tag:"PETG's tougher, more heat-proof sibling.",best:"Functional parts that take impacts, chemicals or extra warmth beyond PETG.",watch:"Costs more than PETG and likes to be dry.",tip:"If PETG almost works but cracks or softens, PCTG is the step up — no enclosure needed."},
-      tr:{tag:"PETG'nin daha tok, daha ısıya dayanıklı kardeşi.",best:"PETG'nin ötesinde darbe, kimyasal veya ekstra sıcaklık alan işlevsel parçalar.",watch:"PETG'den pahalıdır ve kuru olmayı sever.",tip:"PETG neredeyse oluyorsa ama çatlıyor veya yumuşuyorsa, bir üst basamak PCTG'dir — kabin gerekmez."},
-      nl:{tag:"De taaiere, hittebestendigere broer van PETG.",best:"Functionele delen die impact, chemicaliën of extra warmte boven PETG krijgen.",watch:"Duurder dan PETG en houdt van droog zijn.",tip:"Als PETG bijna werkt maar barst of zacht wordt, is PCTG de stap omhoog — geen behuizing nodig."}}}
+{id:"pla-plus",name:"PLA+",full:"Toughened PLA",color:"#57a773",adv:true,heat:57,nozzle:"200–230 °C",bed:"50–65 °C",req:205,enc:0,dry:0,hard:false,fan:"100%",warp:"vlow",ease:5,str:4,imp:3,flex:1,uv:2,fin:5,cost:2,tags:["easy","functional"],
+ txt:{en:{tag:"PLA that bends a little before it snaps.",best:"Everyday indoor parts where plain PLA feels too brittle — clips, brackets, toys.",watch:"Still a PLA: heat and sunlight remain its limits.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"Print it 10 °C hotter than PLA for the best layer strength."},
+      tr:{tag:"Kırılmadan önce biraz eğilen PLA.",best:"Düz PLA'nın çok kırılgan geldiği günlük iç mekân parçaları — klipsler, braketler, oyuncaklar.",watch:"Hâlâ bir PLA: ısı ve güneş sınırları olmaya devam eder.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"En iyi katman dayanımı için PLA'dan 10 °C sıcak basın."},
+      nl:{tag:"PLA dat een beetje buigt voor het breekt.",best:"Alledaagse binnendelen waar gewoon PLA te bros voelt — clips, beugels, speelgoed.",watch:"Nog steeds PLA: hitte en zon blijven de grenzen.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Print het 10 °C heter dan PLA voor de beste laagsterkte."}}},
+{id:"pla-cf",name:"PLA-CF",full:"Carbon-fibre PLA",color:"#3f4750",adv:true,heat:55,nozzle:"200–230 °C",bed:"50–60 °C",req:205,enc:0,dry:1,hard:true,fan:"80–100%",warp:"vlow",ease:4,str:4,imp:2,flex:1,uv:2,fin:4,cost:4,tags:["easy","functional"],
+ txt:{en:{tag:"Stiff, matte, dimensionally calm PLA.",best:"Jigs, fixtures, drone and RC frames, parts that must not flex or warp.",watch:"Carbon fibre eats a brass nozzle. Hardened nozzle required. Still softens like PLA.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"The matte finish hides layer lines; dry it if surfaces turn rough."},
+      tr:{tag:"Sert, mat, boyutsal olarak sakin PLA.",best:"Aparatlar, fikstürler, drone ve RC şasileri, esnememesi veya eğilmemesi gereken parçalar.",watch:"Karbon fiber pirinç nozulu yer. Sertleştirilmiş nozul şart. Hâlâ PLA gibi yumuşar.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"Mat yüzey katman çizgilerini gizler; yüzey pürüzlenirse kurutun."},
+      nl:{tag:"Stijf, mat, maatvast PLA.",best:"Mallen, opspanningen, drone- en RC-frames, delen die niet mogen buigen of kromtrekken.",watch:"Koolstofvezel eet een messing nozzle. Geharde nozzle verplicht. Wordt nog steeds zacht als PLA.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"De matte afwerking verbergt laaglijnen; droog het als het oppervlak ruw wordt."}}},
+{id:"petg-cf",name:"PETG-CF",full:"Carbon-fibre PETG",color:"#7a4a21",adv:true,heat:72,nozzle:"240–260 °C",bed:"70–85 °C",req:245,enc:0,dry:1,hard:true,fan:"30–60%",warp:"vlow",ease:4,str:5,imp:3,flex:1,uv:3,fin:4,cost:4,tags:["functional"],
+ txt:{en:{tag:"PETG stiffness, without the flex.",best:"Structural brackets, machine parts, enclosures that must stay flat and rigid.",watch:"Hardened nozzle required. Less forgiving than plain PETG under impact.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"Far less stringing and warping than plain PETG — a good first carbon blend."},
+      tr:{tag:"Esnemesiz PETG sertliği.",best:"Yapısal braketler, makine parçaları, düz ve sert kalması gereken kutular.",watch:"Sertleştirilmiş nozul şart. Darbede düz PETG'den daha az affedicidir.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"Düz PETG'den çok daha az ipliklenme ve eğilme — iyi bir ilk karbon karışımı."},
+      nl:{tag:"PETG-stijfheid, zonder de buiging.",best:"Structurele beugels, machinedelen, behuizingen die vlak en stijf moeten blijven.",watch:"Geharde nozzle verplicht. Minder vergevingsgezind dan gewoon PETG bij impact.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Veel minder draden en kromtrek dan gewoon PETG — een goede eerste koolstofblend."}}},
+{id:"pctg",name:"PCTG",full:"Glycol-modified PCT",color:"#c2410c",adv:true,heat:75,nozzle:"240–270 °C",bed:"70–90 °C",req:245,enc:0,dry:1,hard:false,fan:"30–60%",warp:"low",ease:4,str:4,imp:5,flex:2,uv:3,fin:4,cost:3,tags:["easy","functional","hot"],
+ txt:{en:{tag:"PETG's tougher, more heat-proof sibling.",best:"Functional parts that take impacts, chemicals or extra warmth beyond PETG.",watch:"Costs more than PETG and likes to be dry.",food:"Not food-safe as printed. Layer grooves hold bacteria. Pigments and additives are usually unknown.",tip:"If PETG almost works but cracks or softens, PCTG is the step up — no enclosure needed."},
+      tr:{tag:"PETG'nin daha tok, daha ısıya dayanıklı kardeşi.",best:"PETG'nin ötesinde darbe, kimyasal veya ekstra sıcaklık alan işlevsel parçalar.",watch:"PETG'den pahalıdır ve kuru olmayı sever.",food:"Basıldığı haliyle gıdaya uygun değil. Katman olukları bakteri tutar. Pigmentler ve katkı maddeleri çoğu zaman bilinmez.",tip:"PETG neredeyse oluyorsa ama çatlıyor veya yumuşuyorsa, bir üst basamak PCTG'dir — kabin gerekmez."},
+      nl:{tag:"De taaiere, hittebestendigere broer van PETG.",best:"Functionele delen die impact, chemicaliën of extra warmte boven PETG krijgen.",watch:"Duurder dan PETG en houdt van droog zijn.",food:"Niet voedselveilig zoals geprint. Laaggroeven houden bacteriën vast. Pigmenten en additieven zijn meestal onbekend.",tip:"Als PETG bijna werkt maar barst of zacht wordt, is PCTG de stap omhoog — geen behuizing nodig."}}}
 );
 var byId = {};
 MATERIALS.forEach(function(m){ byId[m.id] = m; });
@@ -572,13 +595,35 @@ en:{
  safety1:"<strong>Ventilate ABS, ASA and PC.</strong> They release styrene and other fumes while printing — an enclosure with extraction, or at minimum a well-ventilated room away from where you sit all day.",
  safety2:"<strong>Dry nylon, PC and PETG.</strong> Wet filament pops, strings and loses layer strength. Nylon can absorb enough moisture in a day to ruin a print; keep it in a dry box and print from it.",
  safety3:"<strong>Heat numbers are “keeps its shape under light load”,</strong> not melting points. A PLA part in a parked car or near a motor will soften and creep long before it melts. When in doubt, go one material class higher.",
- safety4:"<strong>Food contact:</strong> FDM layer lines harbour bacteria and most filaments are not certified food-safe as printed. Use a food-safe coating or a different process for anything that touches food repeatedly.",
  buyTitle:"If you only buy a few spools", buyIntro:"You do not need them all. These three shelves cover almost everything, in the order most people actually need them.",
  buy1k:"Shelf 1 · Start here", buy1t:"The everyday shelf", buy1s:"PLA + PETG", buy1p:"PLA for prototypes, models and anything where surface finish matters. PETG the moment the part has a job: brackets, clips, enclosures, anything that gets warm, wet or knocked. Both print happily on an open printer.",
  buy2k:"Shelf 2 · Add for outdoors", buy2t:"The weatherproof shelf", buy2s:"+ ASA + TPU", buy2p:"ASA replaces ABS for anything that lives outside — UV and rain will not chalk or crack it. TPU covers feet, gaskets, grips, phone cases and anything that must flex instead of snap. An enclosure makes ASA much easier.",
  buy3k:"Shelf 3 · Engineering", buy3t:"The serious shelf", buy3s:"+ Nylon (PA) + PC", buy3p:"Nylon for gears, hinges and parts that take repeated impact; PC for heat and stiffness. Both demand a dry box, an enclosure and a hotend that honestly reaches 280–300 °C.",
- footNote:"Typical values for standard grades — your spool’s datasheet wins.",
- footCredit:'Built by <a href="https://www.bircans.com/guven">Guven Bircan</a> · mechanical engineering, manufacturing &amp; practical 3D printing',
+ heatMeaning:"Heat limit means the part keeps its shape under light load for a standard grade. We use the lower datasheet values we checked.",
+ fitScore:"fit score",
+ fitScoreNote:"Fit score is our own simple weighting, not a lab measurement.",
+ basedOn:"Based on: {enc}, {noz} °C nozzle, {dry}. Change it below.",
+ encYes:"enclosed printer", encNo:"open printer",
+ dryYes:"dryer available", dryNo:"no dryer",
+ idk:"I don't know",
+ idkSafe:"We treat “I don't know” as the safer answer.",
+ hwEncHint:"A closed box around the printer. Many kits have one. A room is not an enclosure.",
+ hwNozHint:"Check your hotend or printer specs for the max nozzle temperature.",
+ hwHardHint:"A hardened steel or ruby nozzle. Brass wears out with carbon fibre.",
+ hwDryHint:"A filament dryer, dry box with heat, or a food dehydrator used only for filament.",
+ partTempTitle:"My part gets about … °C",
+ partTempHint:"Typical defaults: indoor 40, outdoor 60, car 80, survive heat 85. These are typical, not measured.",
+ partTempAuto:"Use typical for this job",
+ fumesLine:"Fumes while printing. Use strong ventilation or extraction.",
+ foodLabel:"Food contact",
+ heatTypical:"typical",
+ heatTypicalDepends:"typical, depends on type",
+ sourcesTitle:"Sources and last checked",
+ sourcesIntro:"Heat limits checked 2026-12-11 and 2026-12-12 against maker datasheets. Heat limit means keeps its shape under light load, standard grade. We use the lower figures we found. Values marked typical have no matching HDT in the sheets we read.",
+ sourcesList:"<li>Prusament PLA, PETG, ASA, PC Blend technical datasheets (prusament.com)</li><li>Prusa Knowledge Base: Food safe FDM printing, Prusament TPU 95A material guide</li><li>Bambu Lab PLA Basic, PETG Basic, ASA, PC, ABS, TPU 95A HF datasheets</li><li>Polymaker PolyLite PLA, PETG, ABS, PC, ASA, PolyMide CoPA / PA6-CF / PA12-CF</li><li>eSUN PETG, ABS+, ePA, eTPU-95A, PLA+ datasheets</li>",
+ safety4:"<strong>Food contact:</strong> FDM layer lines harbour bacteria. Most filaments are not certified food-safe as printed. Pigments and additives are often unknown. Use a food-safe coating or a different process for anything that touches food repeatedly.",
+ footNote:"Typical values for standard grades. Your spool datasheet wins.",
+ footCredit:'Built by <a href="https://www.bircans.com/guven">Guven Bircan</a> · mechanical engineering, manufacturing and practical 3D printing',
  preset_outdoor:"Outdoor bracket", preset_phone:"Phone case", preset_car:"Car part",
  preset_proto:"Indoor prototype", preset_grip:"Grip / gasket", preset_gear:"Gear / hinge"
 },
@@ -661,12 +706,34 @@ tr:{
  safety1:"<strong>ABS, ASA ve PC'de havalandırın.</strong> Basım sırasında stiren ve başka dumanlar çıkarırlar — emişli bir kabin veya en azından bütün gün oturduğunuz yerden uzak, iyi havalanan bir oda.",
  safety2:"<strong>Naylon, PC ve PETG'yi kurutun.</strong> Nemli filament çıtırtı yapar, ipliklenir ve katman dayanımını kaybeder. Naylon bir günde baskıyı bozacak kadar nem emebilir; kuru kutuda tutun ve oradan basın.",
  safety3:"<strong>Isı sayıları erime noktası değil, “hafif yük altında şeklini korur” demektir.</strong> Park halindeki arabadaki veya motor yanındaki PLA erimeden çok önce yumuşar ve sürünür. Şüphedeyseniz bir malzeme sınıfı yukarı çıkın.",
- safety4:"<strong>Gıda teması:</strong> FDM katman çizgileri bakteri barındırır ve çoğu filament basıldığı haliyle gıdaya uygun sertifikalı değildir. Gıdayla tekrarlı temas için gıdaya uygun kaplama veya başka bir süreç kullanın.",
  buyTitle:"Sadece birkaç makara alacaksanız", buyIntro:"Hepsine ihtiyacınız yok. Bu üç raf, çoğu kişinin gerçekten ihtiyaç duyduğu sırayla neredeyse her şeyi kapsar.",
  buy1k:"Raf 1 · Buradan başlayın", buy1t:"Günlük raf", buy1s:"PLA + PETG", buy1p:"Prototipler, modeller ve yüzey kalitesinin önemli olduğu her şey için PLA. Parçanın bir işi olduğu anda PETG: braketler, klipsler, kutular, ısınan, ıslanan veya darbe alan her şey. İkisi de açık yazıcıda mutlu basılır.",
  buy2k:"Raf 2 · Dış mekân için ekleyin", buy2t:"Hava koşullarına dayanıklı raf", buy2s:"+ ASA + TPU", buy2p:"ASA, dışarıda yaşayan her şeyde ABS'nin yerini alır — UV ve yağmur onu tebeşirleştirmez veya çatlatmaz. TPU ayaklar, contalar, tutacaklar, telefon kılıfları ve kırılmak yerine esnemesi gereken her şeyi kapsar. Kabin ASA'yı çok kolaylaştırır.",
  buy3k:"Raf 3 · Mühendislik", buy3t:"Ciddi raf", buy3s:"+ Naylon (PA) + PC", buy3p:"Dişliler, menteşeler ve tekrarlı darbe alan parçalar için naylon; ısı ve sertlik için PC. İkisi de kuru kutu, kabin ve gerçekten 280–300 °C'ye çıkan bir hotend ister.",
- footNote:"Standart tipler için tipik değerler — makaranızın veri sayfası geçerlidir.",
+ heatMeaning:"Isı sınırı, standart tipte hafif yük altında şeklini koruduğu sıcaklıktır. Kontrol ettiğimiz veri sayfalarındaki daha düşük değerleri kullanırız.",
+ fitScore:"uyum skoru",
+ fitScoreNote:"Uyum skoru bizim basit ağırlıklandırmamızdır, laboratuvar ölçümü değildir.",
+ basedOn:"Buna göre: {enc}, {noz} °C nozul, {dry}. Aşağıdan değiştirin.",
+ encYes:"kabinli yazıcı", encNo:"açık yazıcı",
+ dryYes:"kurutucu var", dryNo:"kurutucu yok",
+ idk:"Bilmiyorum",
+ idkSafe:"“Bilmiyorum”u daha güvenli cevap sayıyoruz.",
+ hwEncHint:"Yazıcının etrafındaki kapalı kutu. Birçok sette vardır. Oda kabin sayılmaz.",
+ hwNozHint:"Hotend veya yazıcı özelliklerinde azami nozul sıcaklığına bakın.",
+ hwHardHint:"Sertleştirilmiş çelik veya yakut nozul. Pirinç, karbon fiberle aşınır.",
+ hwDryHint:"Filament kurutucu, ısıtmalı kuru kutu veya yalnızca filament için kullanılan gıda kurutucu.",
+ partTempTitle:"Parçam yaklaşık … °C görür",
+ partTempHint:"Tipik varsayılanlar: iç mekân 40, dış mekân 60, araba 80, ısıya dayanma 85. Bunlar tipiktir, ölçülmüş değildir.",
+ partTempAuto:"Bu iş için tipik değeri kullan",
+ fumesLine:"Basım sırasında duman çıkar. Güçlü havalandırma veya emiş kullanın.",
+ foodLabel:"Gıda teması",
+ heatTypical:"tipik",
+ heatTypicalDepends:"tipik, tipe göre değişir",
+ sourcesTitle:"Kaynaklar ve son kontrol",
+ sourcesIntro:"Isı sınırları 2026-12-11 ve 2026-12-12'de üretici veri sayfalarına göre kontrol edildi. Isı sınırı, standart tipte hafif yük altında şeklini korumak demektir. Bulduğumuz daha düşük rakamları kullanırız. Tipik işaretli değerlerin okuduğumuz sayfalarda eşleşen HDT'si yok.",
+ sourcesList:"<li>Prusament PLA, PETG, ASA, PC Blend teknik veri sayfaları (prusament.com)</li><li>Prusa Bilgi Bankası: Food safe FDM printing, Prusament TPU 95A rehberi</li><li>Bambu Lab PLA Basic, PETG Basic, ASA, PC, ABS, TPU 95A HF</li><li>Polymaker PolyLite PLA, PETG, ABS, PC, ASA, PolyMide CoPA / PA6-CF / PA12-CF</li><li>eSUN PETG, ABS+, ePA, eTPU-95A, PLA+</li>",
+ safety4:"<strong>Gıda teması:</strong> FDM katman çizgileri bakteri barındırır. Çoğu filament basıldığı haliyle gıdaya uygun sertifikalı değildir. Pigmentler ve katkı maddeleri çoğu zaman bilinmez. Gıdayla tekrarlı temas için gıdaya uygun kaplama veya başka bir süreç kullanın.",
+ footNote:"Standart tipler için tipik değerler. Makaranızın veri sayfası geçerlidir.",
  footCredit:'<a href="https://www.bircans.com/guven">Guven Bircan</a> tarafından yapıldı · makine mühendisliği, üretim ve pratik 3D baskı',
  preset_outdoor:"Dış mekân braketi", preset_phone:"Telefon kılıfı", preset_car:"Araba parçası",
  preset_proto:"İç mekân prototipi", preset_grip:"Tutacak / conta", preset_gear:"Dişli / menteşe"
@@ -750,13 +817,35 @@ nl:{
  safety1:"<strong>Ventileer ABS, ASA en PC.</strong> Ze geven styreen en andere dampen af tijdens het printen — een behuizing met afzuiging, of minstens een goed geventileerde kamer weg van waar je de hele dag zit.",
  safety2:"<strong>Droog nylon, PC en PETG.</strong> Vochtig filament knettert, trekt draden en verliest laagsterkte. Nylon kan in een dag genoeg vocht opnemen om een print te ruïneren; bewaar het in een droogbox en print eruit.",
  safety3:"<strong>Hittecijfers zijn “houdt vorm onder lichte belasting”,</strong> geen smeltpunten. Een PLA-deel in een geparkeerde auto of bij een motor wordt zacht en kruipt lang voor het smelt. Bij twijfel, ga een materiaalklasse hoger.",
- safety4:"<strong>Voedselcontact:</strong> FDM-laaglijnen herbergen bacteriën en de meeste filamenten zijn als geprint niet voedselveilig gecertificeerd. Gebruik een voedselveilige coating of een ander proces voor alles dat herhaald voedsel raakt.",
  buyTitle:"Als je maar een paar spoelen koopt", buyIntro:"Je hebt ze niet allemaal nodig. Deze drie planken dekken bijna alles, in de volgorde waarin de meeste mensen ze echt nodig hebben.",
  buy1k:"Plank 1 · Start hier", buy1t:"De alledaagse plank", buy1s:"PLA + PETG", buy1p:"PLA voor prototypes, modellen en alles waar afwerking telt. PETG zodra het deel een taak heeft: beugels, clips, behuizingen, alles dat warm, nat of gestoten wordt. Beide printen gelukkig op een open printer.",
  buy2k:"Plank 2 · Voeg toe voor buiten", buy2t:"De weerbestendige plank", buy2s:"+ ASA + TPU", buy2p:"ASA vervangt ABS voor alles dat buiten leeft — UV en regen krijten of barsten het niet. TPU dekt voetjes, pakkingen, grepen, telefoonhoesjes en alles dat moet flexen in plaats van breken. Een behuizing maakt ASA veel makkelijker.",
  buy3k:"Plank 3 · Techniek", buy3t:"De serieuze plank", buy3s:"+ Nylon (PA) + PC", buy3p:"Nylon voor tandwielen, scharnieren en delen met herhaalde impact; PC voor hitte en stijfheid. Beide vragen een droogbox, een behuizing en een hotend die eerlijk 280–300 °C haalt.",
- footNote:"Typische waarden voor standaardsoorten — het datablad van je spoel wint.",
- footCredit:'Gebouwd door <a href="https://www.bircans.com/guven">Guven Bircan</a> · werktuigbouwkunde, productie &amp; praktisch 3D-printen',
+ heatMeaning:"Hittelimiet betekent dat het deel vorm houdt onder lichte belasting voor een standaardsoort. We gebruiken de lagere databladwaarden die we controleerden.",
+ fitScore:"fitscore",
+ fitScoreNote:"Fitscore is onze eigen eenvoudige weging, geen labmeting.",
+ basedOn:"Gebaseerd op: {enc}, {noz} °C nozzle, {dry}. Pas het hieronder aan.",
+ encYes:"printer met behuizing", encNo:"open printer",
+ dryYes:"droger beschikbaar", dryNo:"geen droger",
+ idk:"Weet ik niet",
+ idkSafe:"We behandelen “Weet ik niet” als het veiligere antwoord.",
+ hwEncHint:"Een gesloten kast om de printer. Veel kits hebben er een. Een kamer is geen behuizing.",
+ hwNozHint:"Check je hotend of printers specifics voor de max nozzletemperatuur.",
+ hwHardHint:"Een geharde stalen of robijnen nozzle. Messing slijt door koolstofvezel.",
+ hwDryHint:"Een filamentdroger, droogbox met warmte, of een voedseldroger alleen voor filament.",
+ partTempTitle:"Mijn deel wordt ongeveer … °C",
+ partTempHint:"Typische defaults: binnen 40, buiten 60, auto 80, hitte overleven 85. Dit zijn typische waarden, geen metingen.",
+ partTempAuto:"Gebruik typisch voor deze klus",
+ fumesLine:"Dampen tijdens het printen. Gebruik sterke ventilatie of afzuiging.",
+ foodLabel:"Voedselcontact",
+ heatTypical:"typisch",
+ heatTypicalDepends:"typisch, hangt van type af",
+ sourcesTitle:"Bronnen en laatst gecontroleerd",
+ sourcesIntro:"Hittelimieten gecontroleerd op 2026-12-11 en 2026-12-12 tegen makerdatabladen. Hittelimiet betekent vorm houden onder lichte belasting, standaardsoort. We gebruiken de lagere cijfers die we vonden. Waarden met typisch hebben geen passende HDT in de bladen die we lazen.",
+ sourcesList:"<li>Prusament PLA, PETG, ASA, PC Blend technische databladen (prusament.com)</li><li>Prusa Knowledge Base: Food safe FDM printing, Prusament TPU 95A gids</li><li>Bambu Lab PLA Basic, PETG Basic, ASA, PC, ABS, TPU 95A HF</li><li>Polymaker PolyLite PLA, PETG, ABS, PC, ASA, PolyMide CoPA / PA6-CF / PA12-CF</li><li>eSUN PETG, ABS+, ePA, eTPU-95A, PLA+</li>",
+ safety4:"<strong>Voedselcontact:</strong> FDM-laaglijnen herbergen bacteriën. De meeste filamenten zijn als geprint niet voedselveilig gecertificeerd. Pigmenten en additieven zijn vaak onbekend. Gebruik een voedselveilige coating of een ander proces voor alles dat herhaald voedsel raakt.",
+ footNote:"Typische waarden voor standaardsoorten. Het datablad van je spoel wint.",
+ footCredit:'Gebouwd door <a href="https://www.bircans.com/guven">Guven Bircan</a> · werktuigbouwkunde, productie en praktisch 3D-printen',
  preset_outdoor:"Buitenbeugel", preset_phone:"Telefoonhoesje", preset_car:"Auto-onderdeel",
  preset_proto:"Binnenprototype", preset_grip:"Greep / pakking", preset_gear:"Tandwiel / scharnier"
 }};
@@ -773,7 +862,9 @@ var PRESETS = [
 var state = {
   lang:"en", adv:false, preset:"outdoor",
   what:"functional", where:"outdoor", must:"strength",
-  enc:false, noz:260, hard:false, dry:false
+  enc:false, noz:260, hard:false, dry:false,
+  encKnown:true, hardKnown:true, dryKnown:true, nozKnown:true,
+  partTemp:null
 };
 var activeFilter = "all";
 var compareIds = ["pla","petg","asa"];
@@ -786,9 +877,26 @@ function visibleMaterials(){ return MATERIALS.filter(function(m){ return state.a
 
 /* worst-case temperature the part must survive */
 function heatNeed(){
+  if (state.partTemp !== null && state.partTemp !== undefined) return state.partTemp;
   var base = state.where === "car" ? 80 : state.where === "outdoor" ? 60 : 40;
   if (state.must === "heat") base = Math.max(base, 85);
   return base;
+}
+function heatLabel(m){
+  var note = "";
+  if (m.heatNote === "typical") note = " (" + t("heatTypical") + ")";
+  if (m.heatNote === "typicalDepends") note = " (" + t("heatTypicalDepends") + ")";
+  return "~" + m.heat + " °C" + note;
+}
+function encEffective(){ return !!state.enc; }
+function hardEffective(){ return !!state.hard; }
+function dryEffective(){ return !!state.dry; }
+function basedOnLine(){
+  return fill(t("basedOn"), {
+    enc: encEffective() ? t("encYes") : t("encNo"),
+    noz: state.noz,
+    dry: dryEffective() ? t("dryYes") : t("dryNo")
+  });
 }
 
 /* ===================== scoring + hard rules ===================== */
@@ -798,18 +906,18 @@ function evaluate(m){
 
   /* hard limits — ruled out, not just ranked lower */
   if (need > m.heat + 5) ruled.push(fill(t("rHeat"), {heat:m.heat, need:need}));
-  if (!state.enc && (m.enc === 2 || m.id === "asa" || m.id === "abs")) ruled.push(t("rEnc"));
+  if (!encEffective() && (m.enc === 2 || m.id === "asa" || m.id === "abs")) ruled.push(t("rEnc"));
   if (state.noz < m.req) ruled.push(fill(t("rNoz"), {max:state.noz, req:m.req}));
-  if (m.hard && !state.hard) ruled.push(t("rHard"));
-  if (m.dry === 2 && !state.dry) ruled.push(t("rDry"));
+  if (m.hard && !hardEffective()) ruled.push(t("rHard"));
+  if (m.dry === 2 && !dryEffective()) ruled.push(t("rDry"));
   if (bendJob && m.flex < 3) ruled.push(t("rRigid"));
   if (!bendJob && m.id === "tpu" && (state.must === "strength" || state.what === "functional" || state.what === "mechanical")) ruled.push(t("rSoft"));
   if (state.where === "outdoor" && m.uv <= 1) ruled.push(t("rUv"));
 
   /* warnings */
   if (!ruled.length && need > m.heat - 12) warn.push(fill(t("wHeatClose"), {heat:m.heat}));
-  if (m.dry === 1 && !state.dry) warn.push(t("wDry"));
-  if (!state.enc && m.enc === 1 && m.id !== "asa" && m.id !== "abs") warn.push(t("wEnc"));
+  if (m.dry === 1 && !dryEffective()) warn.push(t("wDry"));
+  if (!encEffective() && m.enc === 1 && m.id !== "asa" && m.id !== "abs") warn.push(t("wEnc"));
 
   /* score */
   score += Math.min(18, Math.max(-6, (m.heat - need) / 3));
@@ -825,7 +933,7 @@ function evaluate(m){
   if (state.what === "functional") score += (m.str - 3) * 4 + (m.imp - 3) * 3;
   score += (m.ease - 3) * 2 + (2 - m.cost) * 2;
   if (m.enc === 0) score += 4;
-  if (state.enc && m.enc >= 1) score += 4;
+  if (encEffective() && m.enc >= 1) score += 4;
   score = Math.max(5, Math.min(98, Math.round(score)));
 
   /* plain-language reasons */
@@ -853,6 +961,7 @@ function syncHash(){
   var p = ["lang="+state.lang, "what="+state.what, "where="+state.where, "must="+state.must,
            "enc="+(state.enc?1:0), "noz="+state.noz, "hard="+(state.hard?1:0),
            "dry="+(state.dry?1:0), "adv="+(state.adv?1:0)];
+  if (state.partTemp !== null && state.partTemp !== undefined) p.push("temp="+state.partTemp);
   if (state.preset) p.push("preset="+state.preset);
   try { history.replaceState(null, "", "#" + p.join("&")); } catch(e){}
 }
@@ -874,6 +983,10 @@ function loadHash(){
   if (q.hard !== undefined) state.hard = q.hard === "1";
   if (q.dry !== undefined) state.dry = q.dry === "1";
   if (q.adv !== undefined) state.adv = q.adv === "1";
+  if (q.temp !== undefined) {
+    var tt = parseInt(q.temp, 10);
+    state.partTemp = [40,60,80,85,90,100].indexOf(tt) !== -1 ? tt : null;
+  }
   state.preset = null;
   PRESETS.forEach(function(p){
     if (p.what === state.what && p.where === state.where && p.must === state.must) state.preset = p.key;
@@ -903,6 +1016,9 @@ function renderStatic(){
   setText("set-title", esc(t("setTitle"))); setText("set-intro", esc(t("setIntro")));
   setText("buy-title", esc(t("buyTitle"))); setText("buy-intro", esc(t("buyIntro")));
   setText("foot-note", esc(t("footNote"))); setText("foot-credit", t("footCredit"));
+  document.getElementById("sources").innerHTML =
+    "<h3>" + esc(t("sourcesTitle")) + "</h3><p>" + esc(t("sourcesIntro")) + "</p><p>" + esc(t("heatMeaning")) +
+    "</p><ul>" + t("sourcesList") + "</ul>";
   document.getElementById("safety").innerHTML =
     "<h3>" + esc(t("safetyTitle")) + "</h3><p>" + t("safety1") + "</p><p>" + t("safety2") +
     "</p><p>" + t("safety3") + "</p><p>" + t("safety4") + "</p>";
@@ -965,9 +1081,10 @@ function renderControls(){
   /* your printer */
   var pb = document.getElementById("printer-box");
   pb.innerHTML = "<h3>" + esc(t("printerTitle")) + '</h3><p class="pb-hint">' + esc(t("printerHint")) + "</p>";
-  function hwRow(labelKey, options, current, onPick){
+  function hwRow(labelKey, hintKey, options, current, onPick){
     var row = document.createElement("div"); row.className = "hw-row";
-    var lab = document.createElement("span"); lab.className = "hw-label"; lab.textContent = t(labelKey);
+    var lab = document.createElement("span"); lab.className = "hw-label";
+    lab.innerHTML = esc(t(labelKey)) + '<span class="hw-hint">' + esc(t(hintKey)) + "</span>";
     var pills = document.createElement("div"); pills.className = "hw-pills";
     pills.setAttribute("role","group"); pills.setAttribute("aria-label", t(labelKey));
     options.forEach(function(o){
@@ -980,20 +1097,59 @@ function renderControls(){
     row.appendChild(lab); row.appendChild(pills);
     pb.appendChild(row);
   }
-  var yn = [{v:true,label:t("yes")},{v:false,label:t("no")}];
-  hwRow("hwEnc", yn, state.enc, function(v){ state.enc = v; });
-  hwRow("hwNoz", [240,260,280,300].map(function(n){ return {v:n, label:n + " °C" + (n===300?"+":"")}; }),
-        state.noz, function(v){ state.noz = v; });
-  hwRow("hwHard", yn, state.hard, function(v){ state.hard = v; });
-  hwRow("hwDry", yn, state.dry, function(v){ state.dry = v; });
+  var yn = [
+    {v:"yes",label:t("yes")},
+    {v:"no",label:t("no")},
+    {v:"idk",label:t("idk")}
+  ];
+  function ynCurrent(known, val){ return known ? (val ? "yes" : "no") : "idk"; }
+  hwRow("hwEnc", "hwEncHint", yn, ynCurrent(state.encKnown, state.enc), function(v){
+    if (v === "idk"){ state.encKnown = false; state.enc = false; }
+    else { state.encKnown = true; state.enc = v === "yes"; }
+  });
+  hwRow("hwNoz", "hwNozHint",
+    [{v:"idk",label:t("idk")}].concat([240,260,280,300].map(function(n){ return {v:String(n), label:n + " °C" + (n===300?"+":"")}; })),
+    state.nozKnown ? String(state.noz) : "idk",
+    function(v){
+      if (v === "idk"){ state.nozKnown = false; state.noz = 240; }
+      else { state.nozKnown = true; state.noz = parseInt(v,10); }
+    });
+  hwRow("hwHard", "hwHardHint", yn, ynCurrent(state.hardKnown, state.hard), function(v){
+    if (v === "idk"){ state.hardKnown = false; state.hard = false; }
+    else { state.hardKnown = true; state.hard = v === "yes"; }
+  });
+  hwRow("hwDry", "hwDryHint", yn, ynCurrent(state.dryKnown, state.dry), function(v){
+    if (v === "idk"){ state.dryKnown = false; state.dry = false; }
+    else { state.dryKnown = true; state.dry = v === "yes"; }
+  });
+  var idkNote = document.createElement("p");
+  idkNote.className = "pb-hint";
+  idkNote.style.marginTop = "10px";
+  idkNote.textContent = t("idkSafe");
+  pb.appendChild(idkNote);
+
+  var pt = document.createElement("div"); pt.className = "part-temp";
+  pt.innerHTML = '<div class="pt-label">' + esc(t("partTempTitle")) + '</div>' +
+    '<span class="hw-hint" style="display:block;margin-bottom:8px">' + esc(t("partTempHint")) + "</span>";
+  var ptPills = document.createElement("div"); ptPills.className = "hw-pills";
+  var temps = [null, 40, 60, 80, 85, 90, 100];
+  temps.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "hw-pill";
+    b.textContent = v === null ? t("partTempAuto") : (v + " °C");
+    b.setAttribute("aria-pressed", state.partTemp === v ? "true" : "false");
+    b.addEventListener("click", function(){ state.partTemp = v; update(); });
+    ptPills.appendChild(b);
+  });
+  pt.appendChild(ptPills);
+  pb.appendChild(pt);
 }
 
 function numbersHtml(m){
   return '<div class="numbers">' +
-    '<div class="num"><span class="n-label">' + esc(t("nHdt")) + '</span><span class="n-val">~' + m.heat + " °C</span></div>" +
+    '<div class="num"><span class="n-label">' + esc(t("nHdt")) + '</span><span class="n-val">' + esc(heatLabel(m)) + "</span></div>" +
     '<div class="num"><span class="n-label">' + esc(t("nNozzle")) + '</span><span class="n-val">' + m.nozzle + "</span></div>" +
-    '<div class="num"><span class="n-label">' + esc(t("nBed")) + '</span><span class="n-val">' + m.bed + "</span></div>" +
-    '<div class="num"><span class="n-label">' + esc(t("nPrice")) + '</span><span class="n-val">' + m.price + "</span></div></div>" +
+    '<div class="num"><span class="n-label">' + esc(t("nBed")) + '</span><span class="n-val">' + m.bed + "</span></div></div>" +
     '<div class="pick-settings"><span class="setting-chip">' + esc(t("enc"+m.enc)) + '</span>' +
     '<span class="setting-chip">' + esc(t("dry"+m.dry)) + "</span></div>";
 }
@@ -1012,6 +1168,7 @@ function renderResults(){
   var m = top.m, txt = m.txt[state.lang];
   var html = "";
 
+  html += '<p class="based-on">' + esc(basedOnLine()) + "</p>";
   html += '<p class="design-line">' + esc(t("designFor")) + " <strong>~" + heatNeed() + " " + esc(t("designHeat")) + "</strong></p>";
   if (!r.ok.length) html += '<div class="no-fit">' + t("noFit") + "</div>";
 
@@ -1023,7 +1180,10 @@ function renderResults(){
     '<span class="pick-kicker">' + esc(r.ok.length ? t("bestMatch") : t("closest")) + "</span>" +
     '<div class="pick-name">' + m.name + (m.adv ? '<span class="adv-badge">' + esc(t("advBadge")) + "</span>" : "") + "</div>" +
     '<div class="pick-full">' + esc(m.full) + " — " + esc(txt.tag) + "</div>" +
-    '<ul class="pick-why">' + why + "</ul>" + numbersHtml(m) +
+    '<ul class="pick-why">' + why + "</ul>" +
+    '<p class="pick-watch">' + esc(t("wWatch")) + esc(txt.watch) + "</p>" +
+    (m.fumes ? '<p class="pick-fumes">' + esc(t("fumesLine")) + "</p>" : "") +
+    numbersHtml(m) +
     '<div class="pick-actions">' +
       '<button type="button" class="btn small primary" id="pick-detail">' + esc(t("fullProfile")) + ": " + m.name + "</button>" +
       (alts.length ? '<button type="button" class="btn small" id="pick-compare">' + esc(t("compareAlt")) + "</button>" : "") +
@@ -1038,9 +1198,9 @@ function renderResults(){
         (a.m.adv ? '<span class="adv-badge">' + esc(t("advBadge")) + "</span>" : "") + "</h4>" +
         '<p class="alt-why"><strong>' + esc(entry.blocked ? t("altBlocked") : t("altWhy")) + "</strong> " +
           esc(entry.blocked ? a.ruled[0] : (a.why[0] || at.tag)) + "</p>" +
-        '<div class="alt-nums">' + esc(t("nHdt")) + " ~" + a.m.heat + " °C<br>" +
+        '<div class="alt-nums">' + esc(t("nHdt")) + " " + esc(heatLabel(a.m)) + "<br>" +
         esc(t("nNozzle")) + " " + a.m.nozzle + " · " + esc(t("nBed")) + " " + a.m.bed + "<br>" +
-        a.m.price + "/kg · " + esc(t("enc"+a.m.enc)) + "</div>" +
+        esc(t("enc"+a.m.enc)) + "</div>" +
         '<button type="button" class="btn small" data-detail="' + a.m.id + '">' + esc(t("details")) + "</button></div>";
     });
     html += "</div>";
@@ -1064,11 +1224,11 @@ function renderResults(){
       '" style="--c:' + x.m.color + '" data-detail="' + x.m.id + '">' +
       '<span class="rank-pos">' + (i+1) + '</span><span class="rank-name"><span class="dot"></span>' + x.m.name + "</span>" +
       '<span class="rank-bar"><span class="rank-fill" style="display:block;width:' + x.score + '%"></span></span>' +
-      '<span class="rank-score">' + x.score + "%</span>" +
+      '<span class="rank-score">' + x.score + " " + esc(t("fitScore")) + "</span>" +
       (x.ruled.length ? '<span class="rank-flag">' + esc(x.ruled[0]) + "</span>" : "") +
       "</button></li>";
   });
-  html += "</ol></details>";
+  html += '</ol><p class="rank-note">' + esc(t("fitScoreNote")) + "</p></details>";
 
   box.innerHTML = html;
 
@@ -1086,8 +1246,9 @@ function renderResults(){
     var lines = [
       "Filament Selector — " + m.name + " (" + m.full + ")",
       txt.tag,
-      t("nHdt") + ": ~" + m.heat + " °C · " + t("nNozzle") + ": " + m.nozzle + " · " + t("nBed") + ": " + m.bed + " · " + m.price + "/kg",
+      t("nHdt") + ": " + heatLabel(m) + " · " + t("nNozzle") + ": " + m.nozzle + " · " + t("nBed") + ": " + m.bed,
       t("enc"+m.enc) + " · " + t("dry"+m.dry),
+      t("wWatch") + txt.watch,
       t("typical")
     ].join("\n");
     function done(){ document.getElementById("copy-ok").textContent = t("copied"); }
@@ -1141,7 +1302,7 @@ function renderCards(){
           (m.adv ? '<span class="adv-badge">' + esc(t("advBadge")) + "</span>" : "") +
           '</h3><div class="full">' + esc(m.full) + "</div></div></div>" +
         '<p class="tagline">' + esc(txt.tag) + "</p>" +
-        '<div class="card-nums">' + esc(t("nHdt")) + " ~" + m.heat + " °C · " + m.price + "/kg<br>" +
+        '<div class="card-nums">' + esc(t("nHdt")) + " " + esc(heatLabel(m)) + "<br>" +
           esc(t("nNozzle")) + " " + m.nozzle + " · " + esc(t("nBed")) + " " + m.bed + "</div>" +
         '<div class="meters">' +
           meter(t("mHeat"), Math.min(5, m.heat/28), m.heat + "°C") +
@@ -1151,6 +1312,7 @@ function renderCards(){
         "</div>" +
         '<p class="best"><strong>' + esc(t("bestFor")) + "</strong>" + esc(txt.best) + "</p>" +
         '<p class="watch">' + esc(t("wWatch")) + esc(txt.watch) + "</p>" +
+        (txt.food ? '<p class="watch" style="color:var(--muted)">' + esc(t("foodLabel")) + ": " + esc(txt.food) + "</p>" : "") +
         '<div class="card-actions">' +
           '<button type="button" class="btn" data-act="detail">' + esc(t("details")) + "</button>" +
           '<button type="button" class="btn" data-act="compare" aria-pressed="' + inCompare + '">' +
@@ -1178,10 +1340,11 @@ function showDetail(id, scroll){
     '<div class="detail-grid">' +
       "<div><h4>" + esc(t("whyChoose")) + "</h4><p>" + esc(txt.best) + "</p>" +
         "<h4>" + esc(t("wWatch").replace(/:\s*$/,"")) + "</h4><p>" + esc(txt.watch) + "</p>" +
+        (m.fumes ? "<p>" + esc(t("fumesLine")) + "</p>" : "") +
+        (txt.food ? "<h4>" + esc(t("foodLabel")) + "</h4><p>" + esc(txt.food) + "</p>" : "") +
         "<h4>" + esc(t("tip")) + "</h4><p>" + esc(txt.tip) + "</p></div>" +
       "<div><h4>" + esc(t("matTitle")) + '</h4><table class="spec-table">' +
-        "<tr><td>" + esc(t("pHeat")) + "</td><td>~" + m.heat + " °C</td></tr>" +
-        "<tr><td>" + esc(t("pPrice")) + "</td><td>" + m.price + "</td></tr>" +
+        "<tr><td>" + esc(t("pHeat")) + "</td><td>" + esc(heatLabel(m)) + "</td></tr>" +
         "<tr><td>" + esc(t("pStrength")) + "</td><td>" + m.str + "/5 · " + m.imp + "/5</td></tr>" +
         "<tr><td>" + esc(t("pFlex")) + "</td><td>" + m.flex + "/5</td></tr>" +
         "<tr><td>" + esc(t("pUv")) + "</td><td>" + m.uv + "/5</td></tr>" +
@@ -1203,8 +1366,7 @@ function showDetail(id, scroll){
 
 function renderCompare(){
   var rows = [
-    {label:t("pHeat"), get:function(m){ return "~" + m.heat + " °C"; }, best:function(m){ return m.heat; }},
-    {label:t("pPrice"), get:function(m){ return m.price + "/kg"; }, best:function(m){ return -m.cost; }},
+    {label:t("pHeat"), get:function(m){ return heatLabel(m); }, best:function(m){ return m.heat; }},
     {label:t("mStrength"), get:function(m){ return m.str + " / 5"; }, best:function(m){ return m.str; }},
     {label:t("pFlex"), get:function(m){ return m.flex + " / 5"; }, best:function(m){ return m.flex; }},
     {label:t("pUv"), get:function(m){ return m.uv + " / 5"; }, best:function(m){ return m.uv; }},
