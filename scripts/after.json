@@ -1,0 +1,605 @@
+{
+  "materials": [
+    {
+      "id": "pla",
+      "heat": 55,
+      "heatNote": null,
+      "nozzle": "190–220 °C",
+      "bed": "50–60 °C"
+    },
+    {
+      "id": "petg",
+      "heat": 64,
+      "heatNote": null,
+      "nozzle": "240–260 °C",
+      "bed": "70–85 °C"
+    },
+    {
+      "id": "tpu",
+      "heat": 65,
+      "heatNote": "typical",
+      "nozzle": "210–240 °C",
+      "bed": "55–75 °C"
+    },
+    {
+      "id": "asa",
+      "heat": 86,
+      "heatNote": null,
+      "nozzle": "240–270 °C",
+      "bed": "90–110 °C"
+    },
+    {
+      "id": "abs",
+      "heat": 84,
+      "heatNote": null,
+      "nozzle": "240–270 °C",
+      "bed": "90–110 °C"
+    },
+    {
+      "id": "nylon",
+      "heat": 50,
+      "heatNote": "typicalDepends",
+      "nozzle": "250–290 °C",
+      "bed": "70–100 °C"
+    },
+    {
+      "id": "pc",
+      "heat": 93,
+      "heatNote": null,
+      "nozzle": "270–310 °C",
+      "bed": "110–130 °C"
+    }
+  ],
+  "noFitCount": 30,
+  "total": 60,
+  "presets": {
+    "outdoor": "petg",
+    "phone": "tpu",
+    "car": "pc",
+    "proto": "pla",
+    "grip": "tpu",
+    "gear": "petg"
+  },
+  "rows": [
+    {
+      "what": "model",
+      "where": "indoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 90
+    },
+    {
+      "what": "model",
+      "where": "indoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 83
+    },
+    {
+      "what": "model",
+      "where": "indoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "pla",
+      "score": 73
+    },
+    {
+      "what": "model",
+      "where": "indoor",
+      "must": "easy",
+      "okCount": 3,
+      "top": "pla",
+      "closest": "pla",
+      "score": 98
+    },
+    {
+      "what": "model",
+      "where": "outdoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 84
+    },
+    {
+      "what": "model",
+      "where": "outdoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 76
+    },
+    {
+      "what": "model",
+      "where": "outdoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 75
+    },
+    {
+      "what": "model",
+      "where": "outdoor",
+      "must": "easy",
+      "okCount": 3,
+      "top": "pla",
+      "closest": "pla",
+      "score": 91
+    },
+    {
+      "what": "model",
+      "where": "car",
+      "must": "bend",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 77
+    },
+    {
+      "what": "model",
+      "where": "car",
+      "must": "strength",
+      "okCount": 0,
+      "top": null,
+      "closest": "pla",
+      "score": 71
+    },
+    {
+      "what": "model",
+      "where": "car",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "pla",
+      "score": 73
+    },
+    {
+      "what": "model",
+      "where": "car",
+      "must": "easy",
+      "okCount": 0,
+      "top": null,
+      "closest": "pla",
+      "score": 94
+    },
+    {
+      "what": "functional",
+      "where": "indoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 96
+    },
+    {
+      "what": "functional",
+      "where": "indoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 80
+    },
+    {
+      "what": "functional",
+      "where": "indoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 62
+    },
+    {
+      "what": "functional",
+      "where": "indoor",
+      "must": "easy",
+      "okCount": 2,
+      "top": "pla",
+      "closest": "pla",
+      "score": 82
+    },
+    {
+      "what": "functional",
+      "where": "outdoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 90
+    },
+    {
+      "what": "functional",
+      "where": "outdoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 73
+    },
+    {
+      "what": "functional",
+      "where": "outdoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 76
+    },
+    {
+      "what": "functional",
+      "where": "outdoor",
+      "must": "easy",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 74
+    },
+    {
+      "what": "functional",
+      "where": "car",
+      "must": "bend",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 83
+    },
+    {
+      "what": "functional",
+      "where": "car",
+      "must": "strength",
+      "okCount": 0,
+      "top": null,
+      "closest": "petg",
+      "score": 67
+    },
+    {
+      "what": "functional",
+      "where": "car",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 62
+    },
+    {
+      "what": "functional",
+      "where": "car",
+      "must": "easy",
+      "okCount": 0,
+      "top": null,
+      "closest": "pla",
+      "score": 71
+    },
+    {
+      "what": "case",
+      "where": "indoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 96
+    },
+    {
+      "what": "case",
+      "where": "indoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 79
+    },
+    {
+      "what": "case",
+      "where": "indoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 58
+    },
+    {
+      "what": "case",
+      "where": "indoor",
+      "must": "easy",
+      "okCount": 3,
+      "top": "pla",
+      "closest": "pla",
+      "score": 88
+    },
+    {
+      "what": "case",
+      "where": "outdoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 90
+    },
+    {
+      "what": "case",
+      "where": "outdoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 72
+    },
+    {
+      "what": "case",
+      "where": "outdoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 72
+    },
+    {
+      "what": "case",
+      "where": "outdoor",
+      "must": "easy",
+      "okCount": 3,
+      "top": "pla",
+      "closest": "pla",
+      "score": 74
+    },
+    {
+      "what": "case",
+      "where": "car",
+      "must": "bend",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 83
+    },
+    {
+      "what": "case",
+      "where": "car",
+      "must": "strength",
+      "okCount": 0,
+      "top": null,
+      "closest": "petg",
+      "score": 66
+    },
+    {
+      "what": "case",
+      "where": "car",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 58
+    },
+    {
+      "what": "case",
+      "where": "car",
+      "must": "easy",
+      "okCount": 0,
+      "top": null,
+      "closest": "pla",
+      "score": 77
+    },
+    {
+      "what": "mechanical",
+      "where": "indoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 98
+    },
+    {
+      "what": "mechanical",
+      "where": "indoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 83
+    },
+    {
+      "what": "mechanical",
+      "where": "indoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 65
+    },
+    {
+      "what": "mechanical",
+      "where": "indoor",
+      "must": "easy",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 84
+    },
+    {
+      "what": "mechanical",
+      "where": "outdoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 96
+    },
+    {
+      "what": "mechanical",
+      "where": "outdoor",
+      "must": "strength",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 76
+    },
+    {
+      "what": "mechanical",
+      "where": "outdoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 79
+    },
+    {
+      "what": "mechanical",
+      "where": "outdoor",
+      "must": "easy",
+      "okCount": 2,
+      "top": "petg",
+      "closest": "petg",
+      "score": 77
+    },
+    {
+      "what": "mechanical",
+      "where": "car",
+      "must": "bend",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 89
+    },
+    {
+      "what": "mechanical",
+      "where": "car",
+      "must": "strength",
+      "okCount": 0,
+      "top": null,
+      "closest": "petg",
+      "score": 70
+    },
+    {
+      "what": "mechanical",
+      "where": "car",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "asa",
+      "score": 65
+    },
+    {
+      "what": "mechanical",
+      "where": "car",
+      "must": "easy",
+      "okCount": 0,
+      "top": null,
+      "closest": "petg",
+      "score": 71
+    },
+    {
+      "what": "flexible",
+      "where": "indoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 90
+    },
+    {
+      "what": "flexible",
+      "where": "indoor",
+      "must": "strength",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 96
+    },
+    {
+      "what": "flexible",
+      "where": "indoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 77
+    },
+    {
+      "what": "flexible",
+      "where": "indoor",
+      "must": "easy",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 90
+    },
+    {
+      "what": "flexible",
+      "where": "outdoor",
+      "must": "bend",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 84
+    },
+    {
+      "what": "flexible",
+      "where": "outdoor",
+      "must": "strength",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 90
+    },
+    {
+      "what": "flexible",
+      "where": "outdoor",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 77
+    },
+    {
+      "what": "flexible",
+      "where": "outdoor",
+      "must": "easy",
+      "okCount": 1,
+      "top": "tpu",
+      "closest": "tpu",
+      "score": 84
+    },
+    {
+      "what": "flexible",
+      "where": "car",
+      "must": "bend",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 77
+    },
+    {
+      "what": "flexible",
+      "where": "car",
+      "must": "strength",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 83
+    },
+    {
+      "what": "flexible",
+      "where": "car",
+      "must": "heat",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 77
+    },
+    {
+      "what": "flexible",
+      "where": "car",
+      "must": "easy",
+      "okCount": 0,
+      "top": null,
+      "closest": "tpu",
+      "score": 77
+    }
+  ]
+}
