@@ -8,7 +8,7 @@ Built by Guven Bircan — https://www.bircans.com/guven
 
 ## Use it
 
-Open `index.html` in a browser, or visit the live tool once it is deployed (linked from https://www.bircans.com/guven when the site card is added).
+Open `index.html` in a browser, or use the live tool at https://filament-selector.vercel.app/ (also linked from https://www.bircans.com/guven).
 
 No signup. The tool does not talk to any server. Your answers stay in the page link on your device. Fonts are system fonts, so no third-party font request leaves the browser.
 
